@@ -228,3 +228,51 @@
 .animate-mascot-idle {
   animation: mascotIdle 3s ease-in-out infinite;
 }
+/* Efek Hover Button Glow Biru Halus */
+button, a.btn, .btn-glow {
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+button:hover, a.btn:hover, .btn-glow:hover {
+  box-shadow: 0 0 15px rgba(59, 130, 246, 0.5); /* Cahaya biru halus */
+  border-color: rgba(59, 130, 246, 0.8);
+}
+@keyframes spin360Once {
+  0% {
+    transform: rotateY(0deg);
+  }
+  100% {
+    transform: rotateY(360deg);
+  }
+}
+
+.group:hover .animate-flip-360 {
+  animation: spin360Once 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+/* Efek Gabungan: Menonjol (Scale) + Garis Bawah Biru di Header */
+.header-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 2px;
+  transition: transform 0.3s ease-in-out, color 0.3s ease-in-out;
+}
+
+.header-link:hover {
+  transform: scale(1.08); /* Efek menonjol / sedikit membesar */
+}
+
+.header-link::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: #3b82f6; /* Warna biru */
+  transition: width 0.3s ease-in-out;
+}
+
+.header-link:hover::after {
+  width: 100%;
+}

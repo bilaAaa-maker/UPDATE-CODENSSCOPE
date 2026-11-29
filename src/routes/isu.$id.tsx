@@ -22,7 +22,7 @@ export const Route = createFileRoute("/isu/$id")({
           { property: "og:description", content: loaderData.issue.summary },
           { property: "og:type", content: "article" },
         ]
-      : [{ title: "Isu tidak ditemukan — NUSASCOPE" }, { name: "robots", content: "noindex" }],
+      : [{ title: "Isu tidak ditemukan: NUSASCOPE" }, { name: "robots", content: "noindex" }],
   }),
   component: IssuePage,
 });
@@ -49,6 +49,24 @@ function IssuePage() {
       <div className="mt-5 rounded-2xl border border-border bg-mist/60 p-4 text-sm">
         <p className="font-semibold">Status: {STATUS_HELP[issue.status]}</p>
       </div>
+
+      {/* Bagian Render Dokumentasi Foto (Dua Sebelahan & Lebih Kecil) */}
+      {issue.images && issue.images.length > 0 && (
+        <div className={`mt-6 grid gap-4 ${issue.images.length > 1 ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-1"}`}>
+          {issue.images.map((img, idx) => (
+            <figure key={idx} className="overflow-hidden rounded-xl border border-border bg-card shadow-soft text-left">
+              <div className="h-48 w-full overflow-hidden bg-muted">
+                <img src={img.url} alt={img.caption || issue.headline} className="h-full w-full object-cover transition-transform hover:scale-105" />
+              </div>
+              {img.caption && (
+                <figcaption className="p-2.5 text-[11px] leading-relaxed text-muted-foreground border-t border-border bg-muted/30">
+                  {img.caption}
+                </figcaption>
+              )}
+            </figure>
+          ))}
+        </div>
+      )}
 
       {mascot && <div className="mt-6"><MascotBubble size="sm" message={mascot.lines.article[issue.id.length % mascot.lines.article.length]!} /></div>}
 
@@ -83,7 +101,7 @@ function IssuePage() {
 
       <div className="mt-8 flex flex-col items-center gap-3 rounded-3xl bg-navy p-8 text-center text-primary-foreground">
         <p className="font-display text-2xl font-bold">Sudah paham ceritanya?</p>
-        <p className="opacity-80">Uji pemahamanmu lewat 5 pertanyaan singkat.</p>
+        <p className="opacity-80">Uji pemahamanmu lewat 3 pertanyaan singkat.</p>
         <Link to="/kuis/$id" params={{ id: issue.id }} className="mt-2 rounded-xl bg-brand-red px-6 py-3 font-bold text-accent-foreground hover:opacity-90">
           Mulai kuis
         </Link>

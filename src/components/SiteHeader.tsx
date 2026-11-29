@@ -80,15 +80,14 @@ export function SiteHeader() {
             <span className="text-navy">PE</span>
           </Link>
 
-          <nav className="hidden md:flex items-center gap-6 font-semibold text-sm">
-            <Link to="/" className="hover:text-brand-red transition">Peta</Link>
-            <Link to="/jelajah" className="hover:text-brand-red transition">Jelajah Isu</Link>
-            <Link to="/toko" className="inline-flex items-center gap-1.5 text-brand-red hover:underline">
-              <ShoppingBag className="h-4 w-4" /> Toko Kostum 🛒
-            </Link>
-            <Link to="/metodologi" className="hover:text-brand-red transition">Metodologi</Link>
-            <Link to="/tentang" className="hover:text-brand-red transition">Tentang</Link>
-          </nav>
+         <nav className="hidden md:flex items-center gap-6 font-semibold text-sm">
+  <Link to="/" className="header-link hover:text-brand-red transition">Peta</Link>
+  <Link to="/jelajah" className="header-link hover:text-brand-red transition">Jelajah Isu</Link>
+  <Link to="/toko" className="header-link hover:text-brand-red transition">Toko Kostum</Link>
+  <Link to="/teman-eksplorasi" className="header-link hover:text-brand-red transition">Teman Eksplorasi</Link>
+  <Link to="/metodologi" className="header-link hover:text-brand-red transition">Metodologi</Link>
+  <Link to="/tentang" className="header-link hover:text-brand-red transition">Tentang</Link>
+</nav>
 
           <Link
             to="/toko"

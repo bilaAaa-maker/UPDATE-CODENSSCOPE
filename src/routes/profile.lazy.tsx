@@ -42,8 +42,8 @@ function ProfilePage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-10 space-y-8">
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-navy to-brand-red p-6 text-white shadow-lift flex flex-col sm:flex-row items-center justify-between gap-6">
-        <div className="flex items-center gap-5">
-          <div className="relative group shrink-0">
+        <div className="flex items-center gap-5 w-full sm:w-auto">
+          <div className="relative shrink-0">
             <div className="h-20 w-20 rounded-2xl bg-card border-2 border-white/30 flex items-center justify-center overflow-hidden shadow-soft text-muted-foreground">
               {profile.avatarUrl ? (
                 <img src={profile.avatarUrl} alt="Avatar" className="h-full w-full object-cover" />
@@ -82,7 +82,7 @@ function ProfilePage() {
             if (isEditing) handleSave();
             else setIsEditing(true);
           }}
-          className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-2.5 text-xs font-bold text-navy shadow-soft transition hover:bg-ivory cursor-pointer"
+          className="inline-flex items-center gap-2 rounded-2xl bg-white px-5 py-2.5 text-xs font-bold text-navy shadow-soft transition hover:bg-ivory cursor-pointer shrink-0"
         >
           {isEditing ? <><Save className="h-4 w-4 text-brand-red" /> Simpan Perubahan</> : <><Edit3 className="h-4 w-4 text-brand-red" /> Edit Profil</>}
         </button>

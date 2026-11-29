@@ -1,269 +1,314 @@
 import type { Issue } from "./types";
 
-/**
- * Konten demonstrasi NUSASCOPE.
- * Semua isu adalah peristiwa yang sudah lewat (status "arsip") dan dipakai sebagai bahan
- * belajar literasi berita, bukan laporan berita terkini. Angka sengaja dibulatkan atau
- * ditulis secara umum bila data resmi berbeda antarsumber.
- */
-const PREPARED = "2026-10-20";
-const PREP_NOTE =
-  "Konten disusun untuk demonstrasi. Fakta utama mengacu pada sumber di bawah; tautan sudah dicek bisa dibuka pada tanggal pengecekan, tetapi perkembangan setelah peristiwa belum ditelusuri ulang.";
+const CURRENT_DATE = "2026-11-21";
+const REAL_NOTE =
+  "Konten isu dan berita disusun berdasarkan peristiwa nyata dan data resmi dari lembaga terkait.";
 
 export const ISSUES: Issue[] = [
   {
-    id: "gempa-cianjur-2022",
-    headline: "Gempa Cianjur 2022: Ketika Gempa Dangkal Mengguncang Permukiman Padat",
+    id: "nikel-morowali-2025",
+    headline: "Kemajuan Industri Nikel di Morowali: Antara Pertumbuhan Ekonomi dan Ancaman Lingkungan",
     summary:
-      "Gempa bermagnitudo 5,6 di Cianjur, Jawa Barat, menimbulkan kerusakan besar meski kekuatannya tergolong sedang. Kenapa bisa begitu?",
-    category: "bencana",
-    provinces: ["Jawa Barat"],
-    locationLabel: "Kabupaten Cianjur, Jawa Barat",
-    coords: [107.1, -6.85],
-    eventDate: "2022-11-21",
-    publishedAt: "2022-11-21",
-    lastChecked: PREPARED,
-    status: "arsip",
-    verificationNote: PREP_NOTE,
-    article: [
-      "Kamu tahu nggak sih, gempa yang kekuatannya \"cuma\" sedang ternyata bisa menimbulkan kerusakan yang sangat besar? Itulah yang terjadi pada Senin siang, 21 November 2022, ketika gempa bermagnitudo 5,6 menurut BMKG mengguncang Kabupaten Cianjur, Jawa Barat. Dalam hitungan detik, rumah, sekolah, dan bangunan lain di sejumlah kecamatan runtuh atau rusak parah.",
-      "Kuncinya ada pada kedalaman dan lokasi. Pusat gempa berada sangat dangkal, sekitar sepuluh kilometer di bawah permukaan, dan dekat dengan permukiman. Gempa dangkal seperti ini membuat guncangan di permukaan terasa jauh lebih kuat dibandingkan gempa dalam dengan magnitudo serupa. Setelah meneliti kejadian ini, BMKG mengidentifikasi sumbernya sebagai sesar aktif yang sebelumnya belum banyak dikenal dan kemudian disebut Sesar Cugenang.",
-      "Dampaknya terasa luas. Ratusan orang meninggal dunia, banyak di antaranya anak-anak yang saat itu masih berada di sekolah atau di rumah. Puluhan ribu rumah dilaporkan rusak, dan banyak warga harus tinggal di tenda pengungsian selama berminggu-minggu. Salah satu penyebab tingginya korban adalah banyaknya bangunan yang tidak dirancang tahan gempa, misalnya dinding bata tanpa tulangan besi yang memadai.",
-      "## Setelah guncangan berhenti",
-      "Pemerintah pusat dan daerah, relawan, serta organisasi kemanusiaan bergerak melakukan evakuasi dan menyalurkan bantuan. Tahap berikutnya adalah rehabilitasi dan rekonstruksi, yaitu memperbaiki dan membangun kembali rumah serta fasilitas umum. Di sini muncul pertanyaan penting: apakah aman membangun kembali tepat di atas jalur sesar? BMKG merekomendasikan agar zona di sekitar jalur Sesar Cugenang tidak lagi dijadikan kawasan hunian, sehingga sebagian warga perlu direlokasi ke tempat yang lebih aman.",
-      "Pelajaran dari Cianjur bukan hanya soal gempa, tetapi soal cara kita membangun. Indonesia berada di pertemuan beberapa lempeng tektonik, sehingga gempa tidak bisa dicegah. Yang bisa dikurangi adalah risikonya, lewat bangunan yang memenuhi standar tahan gempa, pemetaan sesar aktif, dan latihan evakuasi di sekolah.",
-    ],
-    emas2045:
-      "Kaitannya dengan Indonesia Emas 2045 cukup langsung: pembangunan sumber daya manusia membutuhkan sekolah dan rumah yang aman. Ketika bangunan sekolah runtuh, yang hilang bukan hanya gedung, tetapi juga waktu belajar dan, yang paling menyedihkan, nyawa generasi muda. Pengurangan risiko bencana karena itu menjadi bagian dari investasi jangka panjang, bukan sekadar urusan darurat.",
-    sources: [
-      { name: "Wikipedia Indonesia – Gempa bumi Cianjur 2022", url: "https://id.wikipedia.org/wiki/Gempa_bumi_Cianjur_2022", kind: "ensiklopedia", note: "Ringkasan dengan rujukan ke laporan BMKG, BNPB, dan media." },
-      { name: "Wikipedia – 2022 West Java earthquake", url: "https://en.wikipedia.org/wiki/2022_West_Java_earthquake", kind: "ensiklopedia" },
-      { name: "BMKG (beranda resmi)", url: "https://www.bmkg.go.id", kind: "lembaga resmi", note: "Lembaga yang mencatat parameter gempa. Tautan ke beranda, bukan laporan spesifik." },
-    ],
-    quiz: [
-      { question: "Mengapa gempa M5,6 di Cianjur bisa menimbulkan kerusakan besar?", options: ["Karena pusat gempanya sangat dangkal dan dekat permukiman", "Karena gempanya diikuti tsunami besar", "Karena magnitudonya termasuk yang terbesar di dunia", "Karena terjadi pada malam hari"], correct: 0, explanation: "Artikel menjelaskan pusat gempa sekitar 10 km dan dekat permukiman, sehingga guncangan di permukaan sangat kuat." },
-      { question: "Sesar yang diidentifikasi BMKG sebagai sumber gempa ini disebut…", options: ["Sesar Palu-Koro", "Sesar Cugenang", "Sesar Lembang", "Sesar Semangko"], correct: 1, explanation: "BMKG menamai sumber gempa ini Sesar Cugenang." },
-      { question: "Faktor apa yang ikut memperbesar jumlah korban menurut artikel?", options: ["Banyak bangunan tidak dirancang tahan gempa", "Tidak ada bantuan sama sekali", "Warga menolak dievakuasi", "Gempa terjadi berulang setiap hari selama setahun"], correct: 0, explanation: "Banyak bangunan, misalnya dinding bata tanpa tulangan memadai, mudah runtuh saat guncangan." },
-      { question: "Sebuah unggahan media sosial berkata, \"Gempa Cianjur bisa diramal seminggu sebelumnya.\" Sikap paling tepat adalah…", options: ["Langsung membagikannya agar orang waspada", "Meragukannya dan mengecek ke BMKG, karena gempa belum bisa diprediksi waktunya secara pasti", "Percaya karena banyak yang menyukai unggahan itu", "Menghapus aplikasi media sosial"], correct: 1, explanation: "Klaim seperti ini tidak didukung sumber dalam artikel. Cek dulu ke lembaga resmi seperti BMKG." },
-      { question: "Mengapa sebagian warga direkomendasikan untuk direlokasi?", options: ["Karena zona di sekitar jalur sesar tidak aman untuk hunian", "Karena tanahnya akan dijadikan pabrik", "Karena warga meminta pindah ke kota besar", "Karena rumah lama terlalu kecil"], correct: 0, explanation: "BMKG merekomendasikan zona di sekitar jalur Sesar Cugenang tidak dijadikan kawasan hunian." },
-    ],
-  },
-  {
-    id: "erupsi-semeru-2021",
-    headline: "Awan Panas Semeru 2021: Desa yang Tertutup Abu dalam Sekejap",
-    summary:
-      "Awan panas guguran dari Gunung Semeru melanda sejumlah desa di Lumajang pada Desember 2021. Apa itu awan panas dan mengapa begitu berbahaya?",
-    category: "bencana",
-    provinces: ["Jawa Timur"],
-    locationLabel: "Kabupaten Lumajang, Jawa Timur",
-    coords: [112.92, -8.11],
-    eventDate: "2021-12-04",
-    publishedAt: "2021-12-04",
-    lastChecked: PREPARED,
-    status: "arsip",
-    verificationNote: PREP_NOTE,
-    article: [
-      "Sabtu sore, 4 Desember 2021, langit di sekitar Gunung Semeru, gunung tertinggi di Pulau Jawa, mendadak gelap. Awan panas guguran meluncur dari puncak gunung menuruni lembah sungai dan mencapai permukiman di Kabupaten Lumajang, Jawa Timur. Dalam waktu singkat, rumah, ladang, dan kendaraan di beberapa desa tertimbun abu dan material vulkanik.",
-      "Supaya paham kenapa kejadian ini begitu mematikan, kita perlu tahu dulu apa itu awan panas guguran. Istilah ini merujuk pada campuran gas panas, abu, dan bebatuan yang runtuh dari kubah atau ujung aliran lava lalu meluncur sangat cepat menuruni lereng. Suhunya bisa mencapai ratusan derajat Celsius, sehingga hampir mustahil untuk menghindarinya jika sudah terlalu dekat. Pada kejadian ini, curah hujan tinggi juga diduga ikut memicu runtuhnya material di sekitar puncak.",
-      "Dampaknya berat bagi warga. Puluhan orang meninggal dunia dan ribuan orang mengungsi. Jembatan Gladak Perak, penghubung penting antara Lumajang dan Malang, putus diterjang material, sehingga jalur transportasi terganggu. Banyak warga yang bekerja sebagai petani dan penambang pasir di aliran sungai kehilangan mata pencaharian untuk sementara waktu.",
-      "Setelah kejadian, pemerintah melakukan evakuasi dan kemudian membangun hunian bagi warga yang rumahnya berada di zona berbahaya. Badan Geologi melalui pos pengamatan gunung api terus memantau aktivitas Semeru dan mengeluarkan status serta rekomendasi jarak aman. Peristiwa ini juga memicu diskusi publik tentang seberapa cepat informasi peringatan sampai ke warga di lereng gunung.",
-      "Semeru mengingatkan kita bahwa tinggal di negeri dengan banyak gunung api berarti harus akrab dengan informasi kebencanaan. Peringatan resmi hanya berguna jika sampai ke warga, dipahami, dan diikuti. Menurutmu, bagaimana cara terbaik menyampaikan peringatan bahaya kepada warga yang tinggal jauh dari kota?",
-    ],
-    emas2045:
-      "Hubungannya dengan Indonesia Emas 2045 terlihat pada ketahanan wilayah. Daerah di sekitar gunung api sering subur dan menjadi sumber penghidupan, tetapi pembangunan jangka panjang di sana hanya berkelanjutan jika disertai tata ruang yang memperhitungkan risiko dan sistem peringatan dini yang menjangkau semua warga.",
-    sources: [
-      { name: "Wikipedia Indonesia – Letusan Semeru 2021", url: "https://id.wikipedia.org/wiki/Letusan_Semeru_2021", kind: "ensiklopedia" },
-      { name: "Wikipedia – 2021 Semeru eruption", url: "https://en.wikipedia.org/wiki/2021_Semeru_eruption", kind: "ensiklopedia" },
-      { name: "MAGMA Indonesia / PVMBG Badan Geologi (beranda)", url: "https://vsi.esdm.go.id", kind: "lembaga resmi", note: "Lembaga pemantau gunung api. Tautan ke beranda." },
-    ],
-    quiz: [
-      { question: "Apa yang dimaksud dengan awan panas guguran?", options: ["Awan hujan yang sangat tebal", "Campuran gas panas, abu, dan batuan yang meluncur cepat menuruni lereng", "Asap dari kebakaran hutan di sekitar gunung", "Kabut pagi di puncak gunung"], correct: 1, explanation: "Artikel menjelaskan awan panas guguran sebagai campuran gas panas, abu, dan batuan yang meluncur sangat cepat." },
-      { question: "Infrastruktur penting apa yang putus akibat erupsi ini?", options: ["Bandara Juanda", "Jembatan Gladak Perak", "Jalan tol Trans-Jawa", "Pelabuhan Tanjung Perak"], correct: 1, explanation: "Jembatan Gladak Perak yang menghubungkan Lumajang dan Malang putus diterjang material." },
-      { question: "Faktor apa yang diduga ikut memicu runtuhnya material di puncak?", options: ["Gempa besar di laut", "Curah hujan tinggi", "Aktivitas tambang emas", "Angin topan"], correct: 1, explanation: "Artikel menyebut curah hujan tinggi diduga ikut memicu runtuhnya material, ditulis sebagai dugaan, bukan kepastian." },
-      { question: "Lembaga mana yang tepat dijadikan rujukan untuk status gunung api?", options: ["Akun gosip di media sosial", "Badan Geologi / PVMBG", "Grup pesan berantai", "Situs hiburan"], correct: 1, explanation: "Badan Geologi melalui PVMBG memantau gunung api dan mengeluarkan status resmi." },
-      { question: "Pelajaran utama yang ditekankan artikel adalah…", options: ["Gunung api bisa dicegah meletus", "Peringatan resmi berguna jika sampai ke warga, dipahami, dan diikuti", "Warga sebaiknya tidak percaya pemerintah", "Semeru tidak akan aktif lagi"], correct: 1, explanation: "Penutup artikel menekankan pentingnya peringatan yang sampai dan dipahami warga." },
-    ],
-  },
-  {
-    id: "gempa-tsunami-palu-2018",
-    headline: "Palu 2018: Gempa, Tsunami, dan Tanah yang \"Mencair\"",
-    summary:
-      "Gempa besar di Sulawesi Tengah memicu tsunami dan likuefaksi sekaligus. Kejadian ini mengajarkan banyak hal tentang tanah tempat kita berpijak.",
-    category: "bencana",
+      "Perkembangan pesat industri nikel di Morowali melalui hilirisasi membawa peluang ekonomi besar, namun juga memicu berbagai persoalan lingkungan serius seperti pengelolaan limbah, kualitas udara, serta tekanan terhadap daya dukung lingkungan.",
+    category: "lingkungan",
     provinces: ["Sulawesi Tengah"],
-    locationLabel: "Kota Palu & Kabupaten Donggala, Sulawesi Tengah",
-    coords: [119.87, -0.9],
-    eventDate: "2018-09-28",
-    publishedAt: "2018-09-28",
-    lastChecked: PREPARED,
-    status: "arsip",
-    verificationNote: PREP_NOTE,
+    locationLabel: "Kawasan industri nikel Indonesia Morowali Industrial Park (IMIP), Kecamatan Bahodopi, Kabupaten Morowali, Sulawesi Tengah",
+    coords: [122.15, -2.83],
+    eventDate: "2025-05-30",
+    publishedAt: "2025-05-30",
+    lastChecked: CURRENT_DATE,
+    status: "aktif",
+    verificationNote: REAL_NOTE,
+    images: [
+      {
+        url: "/images/issues/morowali-1.png",
+        caption: "Kawasan pengolahan nikel di IMIP Morowali. (Sumber: http://iucn.nl)"
+      },
+      {
+        url: "/images/issues/morowali-2.png",
+        caption: "Aktivitas di sekitar kawasan industri ekstraktif. (Sumber: http://kontan.co.id)"
+      }
+    ],
     article: [
-      "Pernah dengar istilah likuefaksi? Bagi warga Palu, kata ini bukan lagi istilah buku pelajaran. Pada Jumat petang, 28 September 2018, gempa bermagnitudo 7,4 menurut BMKG mengguncang Sulawesi Tengah. Tak lama kemudian, gelombang tsunami menerjang pesisir Teluk Palu, sementara di beberapa kelurahan tanah tiba-tiba kehilangan kekuatannya dan bergerak seperti lumpur.",
-      "Gempa ini berkaitan dengan Sesar Palu-Koro, salah satu sesar aktif yang membelah Sulawesi. Yang membuat para ilmuwan terkejut adalah tsunaminya, karena gempa jenis sesar geser seperti ini biasanya jarang menimbulkan tsunami besar. Para peneliti menduga bentuk Teluk Palu yang sempit dan memanjang, serta longsoran di dasar laut, ikut memperbesar gelombang.",
-      "Likuefaksi terjadi ketika tanah berpasir yang jenuh air berguncang kuat. Butiran tanah kehilangan ikatan, sehingga tanah berperilaku seperti cairan. Di kawasan seperti Petobo dan Balaroa, rumah-rumah bergeser, tenggelam, atau hancur karena tanah di bawahnya ikut mengalir.",
-      "Gabungan gempa, tsunami, dan likuefaksi menyebabkan ribuan orang meninggal dunia atau dinyatakan hilang, dan ratusan ribu orang harus mengungsi. Jaringan listrik, komunikasi, dan jalan terputus, sehingga bantuan sempat sulit menjangkau daerah terdampak pada hari-hari pertama.",
-      "Dalam masa pemulihan, kawasan yang terkena likuefaksi parah dinilai tidak aman untuk dibangun kembali sebagai permukiman. Warga dipindahkan ke hunian sementara lalu hunian tetap di lokasi lain. Proses ini tidak mudah karena menyangkut tanah, mata pencaharian, dan ikatan sosial warga dengan tempat tinggal lamanya.",
-      "Palu mengajarkan bahwa memahami jenis tanah sama pentingnya dengan memahami gempa itu sendiri. Pertanyaan untukmu: apakah kamu tahu jenis risiko bencana di daerah tempat tinggalmu?",
+      "Pernah terpikir dari mana bahan untuk membuat baterai kendaraan listrik berasal? Salah satunya adalah nikel, mineral yang banyak dibutuhkan dalam industri modern. Di Indonesia, Morowali, Sulawesi Tengah, menjadi salah satu pusat pengolahan nikel yang berkembang pesat.",
+      "Kehadiran kawasan industri IMIP membawa berbagai peluang, mulai dari investasi, lapangan pekerjaan, hingga peningkatan kegiatan ekonomi. Perkembangan ini merupakan bagian dari kebijakan hilirisasi, yaitu mengolah bahan tambang di dalam negeri agar memiliki nilai jual lebih tinggi. Namun, di balik kemajuan tersebut, terdapat persoalan lingkungan yang perlu diperhatikan.",
+      "Pada 30 Mei 2025, Menteri Lingkungan Hidup melakukan pemeriksaan langsung di kawasan IMIP. Pemerintah menemukan sejumlah persoalan, seperti pengelolaan sampah yang belum sesuai ketentuan, pengelolaan air limbah, serta penanganan slag dan tailing yang perlu diperbaiki. Pemeriksaan lanjutan pada Juni 2025 juga menyoroti persoalan kualitas udara dan pengelolaan lingkungan di kawasan tersebut.",
+      "Persoalan ini dapat terjadi ketika perkembangan industri tidak diikuti pengawasan dan fasilitas pengelolaan lingkungan yang memadai. Kajian BRIN juga menyoroti tantangan tata kelola industri nikel, termasuk keadilan sosial dan perlindungan lingkungan. Sementara itu, CELIOS mengingatkan bahwa perkembangan industri ekstraktif di Sulawesi memberikan tekanan besar terhadap daya dukung lingkungan.",
+      "Pemerintah telah memiliki aturan untuk mengendalikan dampak kegiatan pertambangan, salah satunya Undang-Undang Nomor 3 Tahun 2020. Aturan tersebut mewajibkan perusahaan menerapkan pengelolaan lingkungan, pemantauan, serta reklamasi lahan bekas tambang. Pemerintah juga dapat memberikan sanksi administratif maupun melakukan proses hukum apabila ditemukan pelanggaran.",
+      "## Apa hubungannya dengan Indonesia Emas 2045?",
+      "Industri nikel memiliki peluang besar untuk mendukung kemajuan ekonomi Indonesia menuju 2045. Melalui hilirisasi, Indonesia dapat mengembangkan industri modern, meningkatkan nilai sumber daya alam, dan membuka lapangan pekerjaan. Namun, kemajuan tidak cukup diukur dari banyaknya pabrik atau besarnya investasi. Lingkungan yang sehat dan kesejahteraan masyarakat juga harus menjadi perhatian. Karena itu, pengawasan industri, pengelolaan limbah, pemantauan kualitas air dan udara, serta pemulihan lahan perlu dilakukan secara serius. Dengan begitu, pembangunan industri dapat memberikan manfaat tanpa mengorbankan kehidupan generasi mendatang."
     ],
     emas2045:
-      "Untuk Indonesia Emas 2045, kejadian Palu menunjukkan bahwa pembangunan kota harus berbasis data kebencanaan, misalnya peta zona rawan likuefaksi. Hubungannya bersifat jangka panjang: kota yang dibangun dengan memperhatikan risiko akan lebih sedikit kehilangan nyawa dan biaya ketika bencana datang.",
+      "Industri nikel memiliki peluang strategis untuk mendukung ekonomi Indonesia menuju 2045 melalui hilirisasi. Namun, visi Indonesia Emas tidak akan tercapai secara berkelanjutan jika pertumbuhan ekonomi mengorbankan kelestarian lingkungan dan kesehatan masyarakat sekitar kawasan industri.",
     sources: [
-      { name: "Wikipedia Indonesia – Gempa bumi dan tsunami Sulawesi 2018", url: "https://id.wikipedia.org/wiki/Gempa_bumi_dan_tsunami_Sulawesi_2018", kind: "ensiklopedia" },
-      { name: "Wikipedia – 2018 Sulawesi earthquake and tsunami", url: "https://en.wikipedia.org/wiki/2018_Sulawesi_earthquake_and_tsunami", kind: "ensiklopedia" },
-      { name: "BMKG (beranda resmi)", url: "https://www.bmkg.go.id", kind: "lembaga resmi" },
+      { name: "Kementerian Lingkungan Hidup – Sidak Kawasan Industri Nikel di Morowali", url: "https://kemenlh.go.id/news/detail/negara-tidak-boleh-lengah-menteri-lh-sidak-kawasan-industri-nikel-di-morowali-temukan-pelanggaran-lingkungan-serius?utm_source", kind: "lembaga resmi", note: "Laporan sidak resmi Menteri LH pada 30 Mei 2025." },
+      { name: "BRIN – Tata Kelola Industri Nikel", url: "https://www.brin.go.id/news/127698/tata-kelola-industri-nikel-antara-dorongan-investasi-dan-tantangan-keadilan-sosial-lingkungan?utm_source", kind: "lembaga riset", note: "Kajian terkait tantangan tata kelola dan keadilan sosial." },
+      { name: "CELIOS – Kajian Daya Dukung Lingkungan Sulawesi", url: "https://celios.co.id/publications/sulawesi-has-exceeded-its-environmental-carrying-capacity-as-extractive-industries-continue-to-expand?utm_source", kind: "lembaga riset", note: "Analisis tekanan industri ekstraktif terhadap daya dukung lingkungan." }
     ],
     quiz: [
-      { question: "Apa itu likuefaksi menurut artikel?", options: ["Banjir akibat hujan deras", "Tanah berpasir jenuh air kehilangan kekuatan dan berperilaku seperti cairan saat berguncang", "Lava yang mengalir dari gunung", "Retakan kecil di jalan"], correct: 1, explanation: "Likuefaksi terjadi saat tanah jenuh air berguncang kuat sehingga butirannya kehilangan ikatan." },
-      { question: "Sesar yang berkaitan dengan gempa Palu 2018 adalah…", options: ["Sesar Palu-Koro", "Sesar Cugenang", "Sesar Sumatra", "Sesar Opak"], correct: 0, explanation: "Artikel menyebut Sesar Palu-Koro sebagai sesar aktif terkait." },
-      { question: "Mengapa tsunami Palu membuat ilmuwan terkejut?", options: ["Karena terjadi di danau", "Karena gempa sesar geser jarang menimbulkan tsunami besar", "Karena tidak ada gempa sebelumnya", "Karena terjadi di musim kemarau"], correct: 1, explanation: "Gempa sesar geser biasanya jarang memicu tsunami besar; bentuk teluk dan longsoran bawah laut diduga ikut berperan." },
-      { question: "Pernyataan \"bentuk Teluk Palu memperbesar tsunami\" dalam artikel ditulis sebagai…", options: ["Fakta pasti yang sudah final", "Dugaan para peneliti", "Opini penulis tanpa dasar", "Rumor media sosial"], correct: 1, explanation: "Artikel memakai kata \"menduga\". Penting membedakan dugaan ilmiah dari fakta yang sudah pasti." },
-      { question: "Mengapa kawasan likuefaksi parah tidak dibangun kembali sebagai permukiman?", options: ["Karena dinilai tidak aman", "Karena akan dijadikan bandara", "Karena warga sudah pindah ke luar negeri", "Karena tanahnya dijual"], correct: 0, explanation: "Kawasan itu dinilai tidak aman, sehingga warga dipindahkan ke lokasi lain." },
-    ],
+      { question: "Apa tujuan utama dari kebijakan hilirisasi industri nikel di Indonesia?", options: ["Mengirim seluruh bahan mentah ke luar negeri tanpa diolah", "Mengolah bahan tambang di dalam negeri agar memiliki nilai jual yang lebih tinggi", "Menghentikan seluruh kegiatan pertambangan secara total", "Menurunkan jumlah lapangan pekerjaan di sektor industri"], correct: 1, explanation: "Kebijakan hilirisasi bertujuan untuk mengolah bahan mentah di dalam negeri terlebih dahulu agar memberikan nilai tambah ekonomi yang lebih besar bagi Indonesia." },
+      { question: "Berdasarkan sidak Menteri Lingkungan Hidup pada 30 Mei 2025, apa salah satu persoalan yang ditemukan di kawasan IMIP Morowali?", options: ["Pengelolaan sampah, air limbah, serta penanganan slag dan tailing yang belum sesuai ketentuan", "Kawasan industri yang ditutup total secara permanen", "Tidak adanya aktivitas ekonomi sama sekali di wilayah tersebut", "Penurunan jumlah kendaraan listrik secara drastis"], correct: 0, explanation: "Pemerintah menemukan beberapa persoalan operasional lingkungan seperti pengelolaan sampah, air limbah, dan penanganan sisa pemurnian yang perlu diperbaiki." },
+      { question: "Bagaimana cara menyeimbangkan antara kemajuan industri nikel dan visi Indonesia Emas 2045?", options: ["Fokus mengejar keuntungan ekonomi saja tanpa memedulikan dampak lingkungan", "Mengabaikan aturan perundang-undangan yang berlaku demi investasi cepat", "Menggabungkan pertumbuhan ekonomi dengan pengawasan ketat, pengelolaan limbah, dan perlindungan lingkungan hidup", "Menutup semua akses pendidikan bagi masyarakat sekitar tambang"], correct: 2, explanation: "Visi Indonesia Emas 2045 harus dicapai secara berkelanjutan, di mana pertumbuhan ekonomi berjalan seiring dengan perlindungan lingkungan yang sehat." }
+    ]
   },
   {
-    id: "siklon-seroja-ntt-2021",
-    headline: "Siklon Seroja 2021: Badai Langka yang Menerjang Nusa Tenggara Timur",
+    id: "tanah-adat-pekurehua-poso",
+    headline: "Ketika Tanah Adat Menjadi Persoalan: Perjuangan Masyarakat To Pekurehua di Poso",
     summary:
-      "Siklon tropis yang terbentuk sangat dekat dengan daratan memicu banjir bandang dan longsor di NTT. Apa hubungannya dengan perubahan iklim?",
+      "Alih kelola lahan bekas HGU kepada Badan Bank Tanah di wilayah adat To Pekurehua, Poso, memicu penolakan warga hingga berujung pada persoalan sosial dan hukum.",
+    category: "sosial",
+    provinces: ["Sulawesi Tengah"],
+    locationLabel: "Wilayah adat To Pekurehua, Desa Watutau, Lore Timur & Lore Peore, Kabupaten Poso, Sulawesi Tengah",
+    coords: [120.32, -1.35],
+    eventDate: "2023-01-01",
+    publishedAt: "2026-06-20",
+    lastChecked: CURRENT_DATE,
+    status: "aktif",
+    verificationNote: REAL_NOTE,
+    images: [
+      {
+        url: "/images/issues/poso-1.png",
+        caption: "Wilayah adat To Pekurehua di Kabupaten Poso. (Sumber: http://benua.id)"
+      }
+    ],
+    article: [
+      "Bagi sebagian orang, tanah mungkin hanya dianggap sebagai tempat untuk membangun rumah atau mendirikan bangunan. Namun, bagi masyarakat adat To Pekurehua di Kabupaten Poso, Sulawesi Tengah, tanah memiliki arti yang jauh lebih besar. Tanah merupakan tempat tinggal, sumber penghasilan, sekaligus bagian dari sejarah dan budaya yang telah dijaga secara turun-temurun.",
+      "Persoalan mulai muncul ketika lahan yang selama ini dimanfaatkan masyarakat masuk dalam pengelolaan Badan Bank Tanah. Lahan tersebut merupakan bekas Hak Guna Usaha (HGU) PT Sandabi Indah Lestari. HGU sendiri merupakan hak untuk mengusahakan tanah dalam jangka waktu tertentu, misalnya untuk kegiatan perkebunan. Setelah masa HGU berakhir pada 2022, pengelolaan tanah tersebut kemudian beralih kepada Badan Bank Tanah melalui Hak Pengelolaan (HPL).",
+      "Sejak awal 2023, Badan Bank Tanah mulai memasang patok pembatas dan papan penanda di wilayah tersebut. Tindakan ini mendapat keberatan dari masyarakat karena sebagian lahan masih digunakan untuk bertani, berkebun, dan menjalankan kegiatan sehari-hari. Bagi warga, tanah itu bukanlah lahan kosong, melainkan ruang hidup yang telah mereka manfaatkan selama bertahun-tahun.",
+      "Persoalan ini semakin terlihat pada 31 Juli 2024 ketika warga Desa Watutau berkumpul untuk menyampaikan keberatan terhadap pemasangan patok. Peristiwa tersebut kemudian berlanjut menjadi perkara hukum setelah sejumlah warga mencabut patok dan papan milik Badan Bank Tanah. Hal ini menunjukkan bahwa perbedaan pandangan mengenai status dan penguasaan tanah telah berkembang menjadi persoalan sosial sekaligus hukum.",
+      "Dampaknya tidak hanya berkaitan dengan batas wilayah. Ketidakpastian penggunaan lahan dapat mengganggu kegiatan pertanian dan perkebunan yang menjadi sumber penghasilan masyarakat. Tanah tersebut juga memiliki nilai budaya, mulai dari tempat tinggal, lahan pangan, hingga kawasan yang berkaitan dengan sejarah dan tradisi masyarakat adat. Bahkan, laporan pemerintah daerah menyebutkan bahwa wilayah yang dipersoalkan mencakup permukiman, sawah, kebun, padang penggembalaan, serta situs budaya.",
+      "## Bagaimana pemerintah dan pihak terkait menanggapi persoalan ini?",
+      "Badan Bank Tanah dibentuk untuk menjamin ketersediaan tanah bagi kepentingan umum, pembangunan, dan pemerataan ekonomi. Namun, penelitian Universitas Gadjah Mada pada 2025 menemukan bahwa proses perolehan tanah bekas HGU di Poso telah mengikuti prosedur yang berlaku, tetapi pelibatan masyarakat secara bermakna masih terbatas. Perbedaan pandangan mengenai status tanah inilah yang menjadi salah satu tantangan dalam penyelesaiannya.",
+      "Pada 29 Desember 2025, Gubernur Sulawesi Tengah mengirimkan permintaan kepada Menteri ATR/BPN untuk melakukan enclave, yaitu mengeluarkan bagian wilayah tertentu dari area pengelolaan Badan Bank Tanah. Permintaan tersebut berkaitan dengan lahan yang mencakup permukiman, perkebunan, sawah, dan wilayah penting bagi kehidupan masyarakat adat.",
+      "Perkembangan lainnya terjadi pada 4 Maret 2026. Pengadilan Negeri Poso menjatuhkan putusan pemaafan hakim (judicial pardon) terhadap seorang warga dalam perkara pencabutan patok di Desa Watutau. Hakim menyatakan terdakwa terbukti melakukan tindak pidana, tetapi tidak menjatuhkan hukuman dengan mempertimbangkan konteks sosial dan tujuan pemidanaan. Putusan ini merupakan bagian dari perkara pidana, bukan penyelesaian akhir atas seluruh sengketa tanah masyarakat To Pekurehua."
+    ],
+    emas2045:
+      "Indonesia Emas 2045 bukan hanya tentang pembangunan gedung tinggi, jalan modern, atau pertumbuhan ekonomi. Kemajuan juga harus memastikan masyarakat dapat hidup sejahtera dan memperoleh perlindungan haknya. Persoalan To Pekurehua menjadi pengingat bahwa pembangunan perlu memperhatikan keberadaan masyarakat adat, sejarah wilayah, dan sumber penghidupan mereka.",
+    sources: [
+      { name: "Repositori UGM – Penelitian Pengelolaan Tanah Bekas HGU", url: "https://etd.repository.ugm.ac.id/penelitian/detail/264007?utm_source", kind: "lembaga riset", note: "Penelitian terkait prosedur perolehan tanah dan pelibatan masyarakat." },
+      { name: "Pengadilan Negeri Poso – Putusan Pemaafan Hakim", url: "https://pn-poso.go.id/pnposo/index.php/en/berita/berita-terkini/441-pn-poso-jatuhkan-putusan-pemaafan-hakim-judicial-pardon-dalam-perkara-konflik-tanah-di-desa-watutau?utm_source", kind: "lembaga resmi", note: "Informasi putusan judicial pardon perkara patok Desa Watutau." },
+      { name: "Mongabay Indonesia – Menyoal Bank Tanah di Wilayah Adat Pekurehua", url: "https://mongabay.co.id/2026/06/20/menyoal-bank-tanah-di-wilayah-adat-pekurehua/?utm_source", kind: "media", note: "Liputan mendalam konflik tanah adat dan respons pemerintah." },
+      { name: "Satgas PKA Sulteng – Permintaan Enclave oleh Gubernur", url: "https://satgaspka.sultengprov.go.id/berita/perampasan-tanah-adat-di-poso-gubernur-sulteng-minta-menteri-atrbpn-lakukan-enclave-1?utm_source", kind: "lembaga resmi", note: "Permintaan enclave wilayah adat kepada Menteri ATR/BPN." }
+    ],
+    quiz: [
+      { question: "Apa arti tanah bagi masyarakat adat To Pekurehua di Poso?", options: ["Hanya sekadar komoditas jual beli tanah kosong", "Tempat tinggal, sumber penghasilan, serta bagian dari sejarah dan budaya turun-temurun", "Area khusus yang tidak pernah disentuh aktivitas manusia", "Kawasan industri modern yang baru"], correct: 1, explanation: "Bagi masyarakat adat To Pekurehua, tanah adalah ruang hidup, sumber penghasilan, serta bagian dari sejarah dan tradisi." },
+      { question: "Dari mana asal usul lahan yang kini masuk dalam pengelolaan Badan Bank Tanah di wilayah tersebut?", options: ["Pembukaan hutan baru secara liar", "Bekas Hak Guna Usaha (HGU) PT Sandabi Indah Lestari yang telah berakhir masa berlakunya", "Tanah militer milik negara", "Wilayah reklamasi pantai"], correct: 1, explanation: "Lahan tersebut merupakan bekas Hak Guna Usaha (HGU) PT Sandabi Indah Lestari yang masa berlakunya berakhir pada tahun 2022." },
+      { question: "Apa langkah yang diambil oleh Gubernur Sulawesi Tengah pada 29 Desember 2025 terkait wilayah tersebut?", options: ["Meminta Menteri ATR/BPN untuk melakukan enclave (mengeluarkan wilayah permukiman/kebun warga dari Bank Tanah)", "Menutup seluruh akses jalan menuju desa", "Mengubah seluruh wilayah adat menjadi kawasan pabrik", "Mengusir seluruh warga desa secara paksa"], correct: 0, explanation: "Gubernur Sulteng meminta Menteri ATR/BPN melakukan enclave untuk mengeluarkan permukiman, sawah, dan kebun warga dari area Badan Bank Tanah." }
+    ]
+  },
+  {
+    id: "pekerja-informal-sulsel",
+    headline: "Banyak Bekerja, Belum Tentu Sejahtera: Tantangan Pekerja Informal di Sulawesi Selatan",
+    summary:
+      "Mayoritas penduduk bekerja di sektor informal di Sulawesi Selatan menghadapi tantangan kestabilan pendapatan dan jaminan sosial, meski memegang peran besar dalam perekonomian.",
+    category: "ekonomi",
+    provinces: ["Sulawesi Selatan"],
+    locationLabel: "Seluruh wilayah provinsi Sulawesi Selatan",
+    coords: [119.7, -3.6],
+    eventDate: "2025-11-01",
+    publishedAt: "2026-02-05",
+    lastChecked: CURRENT_DATE,
+    status: "aktif",
+    verificationNote: REAL_NOTE,
+    images: [
+      {
+        url: "/images/issues/sulsel-1.png",
+        caption: "Aktivitas pekerja sektor informal di Sulawesi Selatan. (Sumber: http://sulawesi.bisnis.com)"
+      },
+      {
+        url: "/images/issues/sulsel-2.png",
+        caption: "Pasar dan pusat kegiatan ekonomi kerakyatan. (Sumber: http://wartabulukumba.pikiran-rakyat.com)"
+      }
+    ],
+    article: [
+      "Setiap hari, ada banyak orang yang bekerja untuk memenuhi kebutuhan hidupnya. Ada yang berangkat ke kantor, bekerja di perusahaan, berjualan di pasar, bertani, hingga menjalankan usaha kecil dari rumah. Meski pekerjaannya berbeda-beda, semua memiliki tujuan yang sama, yaitu mendapatkan penghasilan untuk memenuhi kebutuhan sehari-hari.",
+      "Di Sulawesi Selatan, banyak masyarakat menggantungkan penghasilan dari pekerjaan informal. Sederhananya, pekerjaan informal adalah pekerjaan yang biasanya dilakukan secara mandiri atau tanpa ikatan kerja tetap dengan perusahaan. Contohnya adalah pedagang kecil, petani, pekerja lepas, dan pemilik usaha rumahan.",
+      "Berdasarkan data Badan Pusat Statistik (BPS), pada November 2025 terdapat sekitar 2,77 juta orang atau 58,82% penduduk bekerja di Sulawesi Selatan yang berada dalam sektor informal. Sementara itu, pekerja formal berjumlah sekitar 1,94 juta orang atau 41,18%. Angka ini menunjukkan bahwa sebagian besar masyarakat yang bekerja di Sulawesi Selatan mencari penghasilan melalui pekerjaan informal.",
+      "Lalu, mengapa banyak orang bekerja di sektor informal? Ada beberapa hal yang bisa menjadi penyebabnya. Tidak semua orang memiliki kesempatan untuk mendapatkan pekerjaan tetap di perusahaan. Selain itu, pendidikan dan keterampilan juga dapat memengaruhi pilihan pekerjaan seseorang. Bagi pedagang, misalnya, penghasilan bisa berubah tergantung banyaknya pembeli. Sementara itu, pendapatan petani dapat dipengaruhi oleh hasil panen dan kondisi lingkungan.",
+      "Meski bisa menjadi sumber penghasilan, pekerjaan informal juga memiliki tantangan tersendiri. Sebagian pekerja tidak selalu mendapatkan penghasilan yang sama setiap bulan. Ada juga yang belum memiliki perlindungan kerja atau jaminan sosial yang memadai. Pelaku usaha kecil terkadang menghadapi kesulitan untuk mengembangkan usahanya karena keterbatasan modal, teknologi, dan tempat untuk memasarkan produk.",
+      "Namun, bukan berarti semua pekerja informal memiliki kehidupan yang sulit atau penghasilan yang rendah. Ada juga pedagang dan pemilik usaha kecil yang mampu memperoleh penghasilan dengan baik. Kondisi setiap pekerja tentu berbeda-beda. Hal yang perlu diperhatikan adalah bagaimana mereka bisa mendapatkan kesempatan untuk mengembangkan pekerjaan dan memperoleh perlindungan yang layak."
+    ],
+    emas2045:
+      "Untuk mencapai Indonesia Emas 2045, Indonesia membutuhkan masyarakat yang produktif dan memiliki kehidupan yang sejahtera. Salah satu hal yang perlu diperhatikan adalah kesempatan kerja yang layak bagi seluruh masyarakat. Pekerja informal memiliki peran besar dalam menggerakkan perekonomian, sehingga mereka perlu mendapatkan akses pelatihan, dukungan modal, dan perlindungan sosial.",
+    sources: [
+      { name: "BPS Sulawesi Selatan – Analisis Ekonomi dan Ketenagakerjaan", url: "https://sulsel.bps.go.id/id/news/2026/02/02/129/ekonomi-sulsel-terus-pulih--kemiskinan-menyusut--ketimpangan-mereda--pasar-kerja-dinamis.html?utm_source", kind: "lembaga resmi", note: "Rilis data resmi dinamika pasar kerja dan ekonomi Sulsel." },
+      { name: "BPS Sulawesi Selatan – Tabel Jumlah Pekerja Menurut Sektor", url: "https://sulsel.bps.go.id/id/statistics-table/2/MTkwMyMy/jumlah-pekerja-menurut-sektor-dan-kabupaten-kota.html?utm_source", kind: "lembaga resmi", note: "Data statistik jumlah tenaga kerja formal dan informal." },
+      { name: "BPS Sulawesi Selatan – Berita Resmi Statistik TPT", url: "https://sulsel.bps.go.id/id/pressrelease/2026/02/05/948/november-2025--tingkat-pengangguran-terbuka--tpt--sulawesi-selatan-sebesar-4-45-persen.html?utm_source", kind: "lembaga resmi", note: "Laporan tingkat pengangguran terbuka dan ketenagakerjaan." }
+    ],
+    quiz: [
+      { question: "Apa yang dimaksud dengan pekerjaan informal berdasarkan artikel?", options: ["Pekerjaan yang dilakukan secara mandiri atau tanpa ikatan kerja tetap dengan perusahaan", "Pekerjaan kantoran dengan kontrak resmi bertahun-tahun", "Pekerjaan yang hanya dilakukan oleh pegawai instansi pemerintahan", "Pekerjaan paruh waktu di luar negeri"], correct: 0, explanation: "Pekerjaan informal umumnya dilakukan secara mandiri seperti pedagang kecil, petani, atau pekerja lepas tanpa ikatan kerja tetap." },
+      { question: "Berdasarkan data BPS pada November 2025, berapa persentase penduduk bekerja di sektor informal di Sulawesi Selatan?", options: ["Sekitar 41,18%", "Sekitar 58,82%", "Sekitar 10%", "Sekitar 90%"], correct: 1, explanation: "BPS mencatat sekitar 58,82% (2,77 juta orang) penduduk bekerja di sektor informal di Sulawesi Selatan." },
+      { question: "Apa salah satu tantangan utama yang sering dihadapi oleh sebagian pekerja informal?", options: ["Selalu mendapatkan libur panjang setiap minggu", "Penghasilan yang tidak selalu sama setiap bulan serta minimnya jaminan sosial", "Wajib mengikuti jam kerja kantoran yang ketat", "Tidak diizinkan memiliki usaha mandiri"], correct: 1, explanation: "Pekerja informal sering kali menghadapi ketidakpastian penghasilan bulanan serta belum memiliki perlindungan kerja atau jaminan sosial yang memadai." }
+    ]
+  },
+  {
+    id: "tambang-rantau-bakula-kalimantan",
+    headline: "Di Balik Gemerlap Industri Batu Bara: Kisah Warga Rantau Bakula yang Bertahun-tahun Hidup Berdampingan dengan Tambang",
+    summary:
+      "Aktivitas tambang batu bara bawah tanah di Rantau Bakula, Kalimantan Selatan, memicu berbagai persoalan lingkungan, kerusakan rumah, krisis air bersih, hingga aksi pengaduan warga.",
     category: "lingkungan",
-    provinces: ["Nusa Tenggara Timur", "Nusa Tenggara Barat"],
-    locationLabel: "Flores Timur, Lembata, Alor, Kupang (NTT)",
-    coords: [123.6, -8.4],
-    eventDate: "2021-04-04",
-    publishedAt: "2021-04-04",
-    lastChecked: PREPARED,
-    status: "arsip",
-    verificationNote: PREP_NOTE,
+    provinces: ["Kalimantan Selatan"],
+    locationLabel: "Desa Rantau Bakula, Kecamatan Sungai Pinang, Kabupaten Banjar, Kalimantan Selatan",
+    coords: [115.15, -3.25],
+    eventDate: "2007-01-01",
+    publishedAt: "2026-07-09",
+    lastChecked: CURRENT_DATE,
+    status: "aktif",
+    verificationNote: REAL_NOTE,
     article: [
-      "Indonesia biasanya jarang dilalui siklon tropis karena letaknya dekat garis khatulistiwa. Namun pada awal April 2021, sebuah siklon yang kemudian dinamai Seroja tumbuh di perairan selatan Indonesia, sangat dekat dengan daratan Nusa Tenggara Timur. Hujan ekstrem dan angin kencang yang dibawanya memicu banjir bandang serta tanah longsor di berbagai pulau.",
-      "Siklon tropis adalah sistem badai berputar yang terbentuk di atas laut hangat. Biasanya siklon tumbuh jauh dari Indonesia, sehingga yang kita rasakan hanya dampak tidak langsung seperti hujan atau gelombang tinggi. Seroja berbeda karena pusatnya berada sangat dekat dengan pulau-pulau NTT, sehingga dampaknya langsung terasa. BMKG ketika itu menyebut kejadian ini tidak biasa.",
-      "Daerah seperti Pulau Adonara di Flores Timur, Lembata, Alor, dan wilayah Kupang termasuk yang terdampak parah. Lebih dari seratus orang meninggal dunia, banyak orang hilang, dan ribuan rumah rusak. Banjir bandang membawa lumpur dan batu dari perbukitan ke permukiman, sementara akses ke beberapa pulau kecil sempat terputus sehingga bantuan sulit dikirim.",
-      "## Apakah ini karena perubahan iklim?",
-      "Pertanyaan ini wajar muncul, tetapi jawabannya perlu hati-hati. Para ahli meteorologi menjelaskan bahwa suhu permukaan laut yang hangat menjadi salah satu syarat siklon tumbuh, dan pemanasan global berpotensi membuat kondisi itu lebih sering terjadi. Namun, menghubungkan satu kejadian tertentu secara langsung dengan perubahan iklim membutuhkan kajian khusus. Jadi, yang lebih tepat dikatakan adalah perubahan iklim dapat meningkatkan risiko kejadian ekstrem, bukan bahwa Seroja pasti disebabkan olehnya.",
-      "Seroja menunjukkan bahwa daerah yang jarang mengalami badai pun perlu siap. Pertanyaan pentingnya: apakah sistem peringatan dini dan tata ruang kita sudah memperhitungkan cuaca ekstrem yang dulu dianggap langka?",
+      "Di balik aktivitas pertambangan batu bara yang menjadi salah satu bagian dari kegiatan ekonomi Indonesia, ada cerita masyarakat yang tinggal tidak jauh dari kawasan tambang. Cerita itu datang dari Desa Rantau Bakula, sebuah desa di Kabupaten Banjar, Kalimantan Selatan. Selama bertahun-tahun, sebagian warga di sana mengeluhkan perubahan kondisi lingkungan dan kehidupan mereka sejak hadirnya aktivitas pertambangan batu bara milik PT Merge Mining Industry (MMI).",
+      "Perusahaan tersebut mulai masuk ke wilayah Rantau Bakula sekitar 2007 menurut laporan WALHI dan Katadata. Perusahaan ini menggunakan metode pertambangan bawah tanah, yaitu mengambil batu bara melalui terowongan di bawah permukaan tanah. Metode tersebut memang berbeda dari tambang terbuka yang menggali permukaan bumi secara langsung. Namun, keberadaan aktivitas tambang yang berdekatan dengan permukiman tetap menimbulkan kekhawatiran bagi warga.",
+      "Seiring berjalannya waktu, warga mulai menyampaikan berbagai keluhan. Debu batu bara, suara mesin yang terdengar hingga malam hari, serta getaran dari aktivitas pertambangan menjadi bagian dari persoalan yang mereka hadapi. Beberapa warga juga melaporkan rumah yang mengalami keretakan, bahkan ada yang ambruk. Selain itu, warga mengeluhkan berkurangnya ketersediaan air bersih dan menurunnya hasil perkebunan yang selama ini menjadi sumber penghasilan mereka.",
+      "Persoalan lain muncul dari fasilitas pencucian batu bara atau washing plant yang berada di dekat permukiman. Fasilitas ini digunakan untuk membersihkan batu bara sebelum diproses lebih lanjut. Pada 2024, tanggul penampungan limbahnya dilaporkan mengalami kebocoran. Kejadian serupa kembali dilaporkan pada awal Juni 2026. Peristiwa tersebut membuat persoalan hubungan antara aktivitas tambang dan kehidupan warga kembali menjadi perhatian.",
+      "Bagi warga, persoalan ini bukan hanya tentang debu atau suara mesin yang mengganggu. Ketersediaan air bersih, kondisi rumah, kesehatan keluarga, dan keberlangsungan mata pencaharian juga ikut menjadi perhatian. Dalam laporan Katadata pada Juli 2026, perwakilan warga menyampaikan bahwa sebagian keluarga bahkan harus membeli air bersih untuk memenuhi kebutuhan sehari-hari. Sementara itu, WALHI bersama warga juga menyoroti berbagai persoalan lingkungan dan sosial yang menurut mereka belum mendapatkan penyelesaian memadai.",
+      "Upaya menyampaikan keluhan sebenarnya sudah dilakukan beberapa kali. Pada Februari 2025, warga mengikuti rapat dengar pendapat dengan DPRD Kalimantan Selatan untuk membahas persoalan pertambangan tersebut. Kemudian, pada 9 Juli 2026, warga bersama WALHI mendatangi sejumlah lembaga negara di Jakarta untuk menyampaikan pengaduan. Perjuangan mereka berlanjut pada 16 September 2026 melalui aksi damai di depan Kantor Bupati Banjar. Pemerintah Kabupaten Banjar menerima aspirasi tersebut dan menyatakan akan menindaklanjutinya melalui koordinasi dengan berbagai pihak serta merencanakan pembentukan tim terpadu."
     ],
     emas2045:
-      "Kaitannya dengan Indonesia Emas 2045 ada pada keberlanjutan lingkungan dan ketahanan daerah kepulauan. Wilayah timur Indonesia yang terdiri dari banyak pulau kecil membutuhkan infrastruktur dan sistem logistik yang tetap berfungsi saat cuaca ekstrem. Hubungan ini bersifat potensial: pengalaman Seroja menjadi bahan perencanaan, bukan bukti bahwa masalahnya sudah teratasi.",
+      "Indonesia Emas 2045 bukan hanya tentang menjadi negara dengan ekonomi yang besar, tetapi juga tentang menciptakan kehidupan yang lebih baik bagi masyarakatnya. Pembangunan industri memang dapat membuka lapangan pekerjaan, meningkatkan kegiatan ekonomi, dan membantu memenuhi kebutuhan energi. Namun, manfaat tersebut perlu berjalan bersama perlindungan lingkungan dan hak masyarakat yang tinggal di sekitarnya.",
     sources: [
-      { name: "Wikipedia – Cyclone Seroja", url: "https://en.wikipedia.org/wiki/Cyclone_Seroja", kind: "ensiklopedia", note: "Berisi rujukan ke BMKG dan lembaga meteorologi lain." },
-      { name: "BMKG (beranda resmi)", url: "https://www.bmkg.go.id", kind: "lembaga resmi" },
-      { name: "BNPB (beranda resmi)", url: "https://bnpb.go.id", kind: "lembaga resmi", note: "Lembaga penanggulangan bencana. Tautan ke beranda." },
+      { name: "Katadata – Cerita dari Rantau Bakula", url: "https://katadata.co.id/ekonomi-hijau/investasi-hijau/6a5a1dc303201/cerita-dari-rantau-bakula-hidup-di-atas-tambang-bawah-tanah?utm_source", kind: "media", note: "Liputan mendalam mengenai kehidupan warga di atas tambang bawah tanah." },
+      { name: "WALHI – Warga Rantau Bakula Datangi Jakarta Menuntut Keadilan Lingkungan", url: "https://www.walhi.or.id/18-tahun-bertahan-di-tengah-tambang-pt-mmi-warga-rantau-bakula-datangi-jakarta-menuntut-keadilan-lingkungan?utm_source", kind: "lembaga riset", note: "Catatan pendampingan WALHI dan tuntutan warga." },
+      { name: "Mongabay Indonesia – Nasib Warga Rantau Bakula Terdampak Tambang Batubara", url: "https://mongabay.co.id/2025/03/13/nasib-warga-rantau-bakula-terdampak-tambang-batubara/?utm_source", kind: "media", note: "Laporan investigasi dampak lingkungan tambang batubara." },
+      { name: "Pemkab Banjar – Pemkab Banjar Terima Aspirasi Warga Rantau Bakula", url: "https://rsb.banjarkab.go.id/pemkab-banjar-terima-aspirasi-warga-rantau-bakula-tuntutan-segera-ditindaklanjuti/?utm_source", kind: "lembaga resmi", note: "Informasi tindak lanjut dan penerimaan aspirasi oleh Pemkab Banjar." }
     ],
     quiz: [
-      { question: "Mengapa Siklon Seroja dianggap tidak biasa?", options: ["Karena terbentuk di gurun", "Karena pusatnya sangat dekat dengan daratan NTT", "Karena terjadi di musim salju", "Karena tidak membawa hujan"], correct: 1, explanation: "Siklon biasanya tumbuh jauh dari Indonesia, sedangkan Seroja sangat dekat dengan pulau-pulau NTT." },
-      { question: "Siklon tropis terbentuk di atas…", options: ["Laut hangat", "Pegunungan bersalju", "Danau beku", "Gurun pasir"], correct: 0, explanation: "Siklon tropis adalah badai berputar yang tumbuh di atas laut hangat." },
-      { question: "Pernyataan mana yang paling akurat menurut artikel?", options: ["Seroja pasti disebabkan oleh perubahan iklim", "Perubahan iklim dapat meningkatkan risiko kejadian ekstrem, tetapi kaitan langsung dengan satu kejadian butuh kajian khusus", "Perubahan iklim tidak ada hubungannya dengan cuaca", "Siklon hanya terjadi karena polusi kota"], correct: 1, explanation: "Artikel membedakan risiko yang meningkat dari klaim sebab-akibat langsung." },
-      { question: "Mengapa bantuan sempat sulit dikirim?", options: ["Akses ke beberapa pulau kecil terputus", "Tidak ada yang mau membantu", "Bantuan dilarang pemerintah", "Semua bandara di Indonesia tutup"], correct: 0, explanation: "Banjir dan longsor memutus akses ke beberapa pulau kecil." },
-      { question: "Jenis bencana yang dipicu Seroja menurut artikel adalah…", options: ["Gempa dan tsunami", "Banjir bandang dan tanah longsor", "Erupsi gunung api", "Kekeringan panjang"], correct: 1, explanation: "Hujan ekstrem Seroja memicu banjir bandang dan longsor." },
+      { question: "Metode apa yang digunakan oleh PT MMI dalam menambang batu bara di Rantau Bakula?", options: ["Tambang terbuka di permukaan", "Pertambangan bawah tanah menggunakan terowongan", "Pengeboran minyak lepas pantai", "Penambangan manual tanpa alat"], correct: 1, explanation: "Perusahaan menggunakan metode pertambangan bawah tanah melalui terowongan di bawah permukaan tanah." },
+      { question: "Apa salah satu keluhan utama yang dirasakan oleh warga akibat aktivitas tambang tersebut?", options: ["Melimpahnya pasokan air bersih gratis", "Kerusakan rumah, debu, dan berkurangnya ketersediaan air bersih", "Penurunan suhu udara secara drastis", "Peningkatan hasil panen perkebunan secara signifikan"], correct: 1, explanation: "Warga mengeluhkan debu, suara bising, rumah retak/ambruk, serta krisis air bersih." },
+      { question: "Bagaimana respons awal Pemerintah Kabupaten Banjar terhadap aksi damai warga pada 16 September 2026?", options: ["Menolak menemui warga secara mutlak", "Menerima aspirasi tersebut dan merencanakan penindakan serta tim terpadu", "Menutup seluruh kegiatan warga desa", "Memindahkan seluruh warga ke provinsi lain"], correct: 1, explanation: "Pemerintah Kabupaten Banjar menerima aspirasi warga dan menyatakan akan menindaklanjutinya melalui koordinasi serta pembentukan tim terpadu." }
+    ]
+  },
+ {
+    id: "karhutla-kalimantan-2026",
+    headline: "Ketika Kalimantan Diselimuti Asap: Karhutla yang Mengancam Hutan dan Kehidupan dari Barat hingga Utara",
+    summary:
+      "Kebakaran hutan dan lahan melanda berbagai wilayah di Kalimantan sepanjang tahun 2026, memicu kabut asap, ancaman ekosistem gambut, serta penegakan sanksi bagi sejumlah perusahaan.",
+    category: "bencana",
+    provinces: ["Kalimantan Barat", "Kalimantan Tengah", "Kalimantan Selatan", "Kalimantan Timur", "Kalimantan Utara"],
+    locationLabel: "Seluruh wilayah provinsi di Pulau Kalimantan",
+    coords: [114.5, -1.5],
+    eventDate: "2026-08-09",
+    publishedAt: "2026-10-22",
+    lastChecked: CURRENT_DATE,
+    status: "aktif",
+    verificationNote: REAL_NOTE,
+    images: [
+      {
+        url: "/images/issues/karhutla-1.png",
+        caption: "Kondisi lahan yang terdampak kebakaran hutan dan lahan di Kalimantan. (Sumber: insidepontianak.com)"
+      },
+      {
+        url: "/images/issues/karhutla-2.png",
+        caption: "Asap di tengah hutan hijau Kalimantan akibat karhutla. (Sumber: kaltim.suara.com)"
+      }
     ],
+    article: [
+      "Bayangkan sebuah hutan yang selama bertahun-tahun menjadi rumah bagi berbagai satwa liar, tempat tumbuhnya pepohonan besar, sekaligus sumber kehidupan bagi masyarakat di sekitarnya. Udara yang sebelumnya terasa segar perlahan bercampur dengan asap. Pepohonan yang berdiri kokoh mulai berubah menjadi hamparan lahan yang menghitam. Di beberapa tempat, warga harus menghadapi kabut asap yang mengganggu aktivitas sehari-hari.",
+      "Pemandangan seperti itulah yang menjadi salah satu kekhawatiran di Kalimantan akibat kebakaran hutan dan lahan atau yang lebih dikenal dengan sebutan karhutla.",
+      "Kalimantan merupakan salah satu wilayah Indonesia yang memiliki kawasan hutan dan lahan gambut cukup luas. Namun, ketika musim kering datang dan kebakaran mulai terjadi, kawasan tersebut menghadapi ancaman yang tidak sederhana. Api bukan hanya membakar tumbuhan di permukaan tanah, tetapi dalam kondisi tertentu juga dapat menjalar ke lapisan bawah tanah, terutama pada kawasan gambut.",
+      "Pada tahun 2026, persoalan karhutla kembali menjadi perhatian pemerintah. Kebakaran tercatat di sejumlah wilayah Kalimantan, termasuk Kalimantan Barat, Kalimantan Tengah, dan Kalimantan Selatan yang masuk dalam wilayah prioritas penanganan BNPB. Sementara itu, Kalimantan Timur dan Kalimantan Utara juga tercatat dalam data penegakan hukum terhadap areal perusahaan yang mengalami kebakaran.",
+      "## Api yang Meluas dari Berbagai Wilayah",
+      "Berdasarkan pembaruan BNPB pada 22 Oktober 2026, luas lahan yang masih dalam penanganan akibat karhutla di Pulau Kalimantan mencapai sekitar 18.973 hektare. Angka tersebut terdiri atas Kalimantan Tengah sekitar 16.097 hektare, Kalimantan Selatan sekitar 1.506 hektare, dan Kalimantan Barat sekitar 1.370 hektare. Perlu diingat, angka ini menunjukkan luas lahan yang masih ditangani pada tanggal tersebut, bukan keseluruhan luas kebakaran sepanjang tahun.",
+      "Sementara itu, pada 14 November 2026, Kementerian Kehutanan menyampaikan bahwa pemantauan satelit mendeteksi satu titik panas dengan tingkat kepercayaan tinggi di Kalimantan Selatan. Kalimantan Barat dan Kalimantan Tengah tidak mencatat titik panas dengan tingkat kepercayaan tinggi pada pemantauan tersebut. Meski begitu, laporan petugas di lapangan masih mencatat kegiatan pemadaman di Desa Jabiren, Kabupaten Pulang Pisau, Kalimantan Tengah. Ini menunjukkan bahwa angka titik panas dari satelit tidak selalu menggambarkan seluruh kondisi kebakaran di lapangan.",
+      "Lalu, bagaimana dengan tiga provinsi lainnya? Kalimantan Timur dan Kalimantan Utara juga masuk dalam catatan penegakan hukum Kementerian Kehutanan terhadap perusahaan yang arealnya mengalami kebakaran. Dalam laporan resmi 19 Oktober 2026, Kementerian Kehutanan menyebut terdapat tiga perusahaan di Kalimantan Timur dan satu perusahaan di Kalimantan Utara yang termasuk dalam kelompok 32 perusahaan yang dikenai sanksi administratif. Kalimantan Barat tercatat memiliki sembilan perusahaan, Kalimantan Selatan lima perusahaan, dan Kalimantan Tengah tujuh perusahaan.",
+      "Hal ini memperlihatkan bahwa persoalan karhutla di Kalimantan tidak hanya berkaitan dengan satu daerah. Meski begitu, jumlah perusahaan yang dikenai sanksi tidak boleh dianggap sebagai ukuran luas kebakaran atau bukti bahwa semua kebakaran di provinsi tersebut berasal dari perusahaan.",
+      "## Mengapa Kebakaran Hutan Bisa Terjadi?",
+      "Untuk memahami karhutla, kita perlu melihat bahwa kebakaran tidak muncul begitu saja. Ada beberapa kondisi yang dapat membuat suatu wilayah lebih mudah terbakar.",
+      "Salah satunya adalah cuaca kering. Ketika hujan jarang turun dalam waktu cukup lama, tumbuhan, daun kering, dan permukaan tanah kehilangan banyak kelembapan. Kondisi tersebut membuat bahan-bahan alami di hutan lebih mudah terbakar ketika terkena sumber api.",
+      "Selain faktor cuaca, aktivitas manusia juga dapat menjadi pemicu. Penggunaan api untuk membuka lahan, pembakaran sampah yang tidak diawasi, atau kelalaian saat berada di kawasan hutan dapat memicu kebakaran. Namun, penyebab setiap kejadian harus diperiksa berdasarkan bukti di lapangan. Kita tidak bisa langsung menyimpulkan bahwa seluruh kebakaran terjadi karena satu penyebab yang sama.",
+      "Ada pula persoalan yang lebih rumit, yaitu kondisi lahan gambut. Gambut terbentuk dari tumpukan sisa tumbuhan yang mengalami proses pembusukan secara tidak sempurna selama waktu yang sangat panjang. Karena menyimpan banyak bahan organik, gambut memiliki kemampuan menyimpan air dalam jumlah besar. Ketika kondisinya tetap basah, gambut menjadi lebih sulit terbakar.",
+      "Namun, ketika lahan gambut dikeringkan, misalnya melalui saluran drainase yang membuat air keluar dari kawasan tersebut, lapisan gambut dapat kehilangan kelembapannya. Dalam keadaan kering, gambut menjadi jauh lebih mudah terbakar. Bahkan, api dapat menjalar di bawah permukaan tanah dan sulit ditemukan hanya dengan melihat kondisi dari atas.",
+      "Hal inilah yang membuat pemadaman kebakaran di lahan gambut membutuhkan perhatian khusus. Api yang terlihat sudah padam di permukaan belum tentu benar-benar hilang dari bagian bawah tanah. Penjelasan mengenai kerentanan gambut ini juga menjadi salah satu dasar pemerintah dalam menyusun aturan perlindungan ekosistem gambut.",
+      "## Bukan Hanya Pepohonan yang Hilang",
+      "Dampak karhutla tidak berhenti ketika api berhasil dipadamkan. Justru setelah kebakaran terjadi, berbagai persoalan baru bisa muncul dan memengaruhi kehidupan manusia maupun lingkungan.",
+      "Salah satu dampak yang paling mudah dirasakan adalah asap. Partikel dari kebakaran dapat menurunkan kualitas udara dan mengganggu kesehatan, terutama bagi anak-anak, lansia, serta orang yang memiliki gangguan pernapasan. Ketika asap menyebar ke permukiman, kegiatan sekolah, pekerjaan, dan aktivitas masyarakat juga dapat terganggu.",
+      "Di sisi lain, kebakaran dapat merusak habitat satwa liar. Kalimantan menjadi tempat hidup berbagai satwa, seperti orangutan Kalimantan, bekantan, dan beruang madu. Ketika hutan terbakar, tempat tinggal dan sumber makanan mereka dapat berkurang. Satwa yang kehilangan habitat juga berisiko berpindah ke kawasan lain, termasuk wilayah yang berdekatan dengan permukiman manusia.",
+      "Dampaknya juga terasa pada tanah dan air. Hilangnya tumbuhan yang selama ini menutupi permukaan tanah dapat meningkatkan risiko erosi. Sisa kebakaran dan material tanah juga berpotensi memengaruhi kualitas air di kawasan sekitarnya.",
+      "Bagi masyarakat yang menggantungkan hidup pada hasil hutan, pertanian, perkebunan, dan sumber daya alam lainnya, kerusakan tersebut bisa memengaruhi penghasilan mereka. Dengan kata lain, karhutla bukan sekadar persoalan pohon yang terbakar, melainkan persoalan yang bisa menyentuh banyak bagian kehidupan.",
+      "## Apa yang Sudah Dilakukan Pemerintah?",
+      "Karhutla bukan persoalan yang hanya ditangani dengan mengirim petugas untuk memadamkan api. Pemerintah memiliki sejumlah kebijakan dan pendekatan yang mencakup pencegahan, pemantauan, pemadaman, hingga pemulihan kawasan yang rusak. Salah satu dasar hukumnya adalah Peraturan Pemerintah Nomor 71 Tahun 2014 tentang Perlindungan dan Pengelolaan Ekosistem Gambut, yang kemudian diubah melalui PP Nomor 57 Tahun 2016.",
+      "Aturan ini menegaskan bahwa gambut merupakan ekosistem yang perlu dilindungi. Pemerintah membagi fungsi ekosistem gambut menjadi kawasan lindung dan kawasan budidaya. Tujuannya agar pemanfaatan lahan tetap memperhatikan kemampuan lingkungan dan tidak merusak fungsi alami gambut.",
+      "## Penegakan Hukum terhadap Perusahaan",
+      "Selain pencegahan dan pemadaman, pemerintah juga melakukan pengawasan terhadap perusahaan yang memiliki izin pengelolaan kawasan hutan. Dalam siaran pers 19 Oktober 2026, Direktorat Jenderal Penegakan Hukum Kehutanan menyampaikan bahwa 32 perusahaan telah dikenai sanksi administratif terkait areal yang mengalami kebakaran, dengan total luas areal terbakar yang dikaitkan dengan kelompok perusahaan tersebut mencapai 12.926,74 hektare.",
+      "Sanksi yang diberikan meliputi pembekuan izin, paksaan pemulihan ekosistem, dan pencabutan izin pada sejumlah subjek hukum. Selain itu, pemerintah menyampaikan bahwa proses pidana masih berjalan terhadap 120 subjek hukum, baik perorangan maupun korporasi. Proses tersebut bertujuan mengungkap pihak yang bertanggung jawab atas dugaan tindak pidana karhutla.",
+      "## Upaya Pemadaman yang Terus Berjalan",
+      "Di lapangan, pemerintah juga mengerahkan berbagai pihak untuk menangani kebakaran. BNPB melaporkan bahwa pada 22 Oktober 2026, penanganan karhutla di Kalimantan melibatkan 38.772 personel gabungan dari BPBD, TNI, Polri, Satpol PP, Manggala Agni, relawan, dinas lingkungan hidup dan kehutanan, serta pihak perusahaan.",
+      "Selain personel darat, terdapat 35 helikopter yang digunakan untuk mendukung operasi. Sebanyak 22 helikopter digunakan untuk water bombing, yaitu menjatuhkan air dari udara ke lokasi kebakaran, sedangkan 13 lainnya mendukung patroli udara dan operasi modifikasi cuaca."
+    ],
+    emas2045:
+      "Indonesia emas 2045 sering digambarkan sebagai masa ketika Indonesia diharapkan menjadi negara maju dengan kualitas sumber daya manusia, ekonomi, dan pembangunan yang semakin baik. Namun, cita-cita tersebut tidak akan berjalan dengan baik jika lingkungan yang menjadi tempat hidup masyarakat justru terus mengalami kerusakan. Kalimantan memiliki peran penting dalam menjaga kekayaan alam Indonesia. Hutan, lahan gambut, sungai, dan berbagai ekosistem di dalamnya menjadi bagian dari kehidupan manusia serta makhluk hidup lainnya. Ketika karhutla terus terjadi, dampaknya dapat memengaruhi kesehatan masyarakat, keberlangsungan mata pencaharian, keanekaragaman hayati, dan kualitas lingkungan untuk generasi berikutnya. Karena itu, pencegahan kebakaran perlu menjadi bagian dari pembangunan jangka panjang. Pengawasan terhadap perusahaan, perlindungan lahan gambut, pemulihan kawasan yang rusak, dan keterlibatan masyarakat perlu dilakukan secara konsisten. Pertumbuhan ekonomi juga perlu berjalan bersama perlindungan alam, bukan justru mengorbankannya. Pada akhirnya, Indonesia yang maju bukan hanya tentang gedung-gedung tinggi, jalan yang semakin panjang, atau industri yang semakin berkembang. Indonesia yang maju juga harus mampu menjaga hutan dan kekayaan alamnya. Sebab, apa gunanya membicarakan masa depan yang gemilang jika lingkungan yang akan diwariskan kepada generasi berikutnya justru semakin kehilangan keseimbangannya?",
+    sources: [
+      { name: "BNPB – Dukungan Udara untuk Karhutla", url: "https://ppid.bnpb.go.id/berita/tak-hanya-di-6-provinsi-prioritas-bnpb-kerahkan-dukungan-udara-untuk-karhutla-jawa-timur-q56i?utm_source", kind: "lembaga resmi", note: "Laporan data penanganan dan luas lahan karhutla BNPB." },
+      { name: "Kementerian Kehutanan – Hotspot Nasional Turun", url: "https://www.kehutanan.go.id/pers/hotspot-nasional-turun-jadi-25-titik-negara-beri-penghormatan-bagi-pahlawan-karhutla?utm_source", kind: "lembaga resmi", note: "Pemantauan titik panas dan kondisi pemadaman di lapangan." },
+      { name: "Ditjen Gakkum Kehutanan – Sanksi Administratif Perusahaan Karhutla", url: "https://gakkum.kehutanan.go.id/siaran-pers/detail/kementerian-kehutanan-kenakan-sanksi-administratif-terhadap-32-perusahaan-terkait-karhutla-proses-pidana-berjalan-terhadap-120-subjek-hukum?utm_source", kind: "lembaga resmi", note: "Informasi sanksi administratif bagi korporasi dan proses hukum." },
+      { name: "BNPB – Pengembangan Sistem Pelacakan Karhutla", url: "https://bnpb.go.id/berita/bnpb-kembangkan-sistem-pelacakan-karhutla-petakan-titik-kebakaran-hingga-pemegang-izin-lahan?utm_source", kind: "lembaga resmi", note: "Penerapan sistem pelacakan berbasis pemetaan izin lahan." }
+    ],
+    quiz: [
+      { question: "Berdasarkan data pembaruan BNPB per 22 Oktober 2026, provinsi manakah di Kalimantan yang tercatat memiliki luas lahan dalam penanganan karhutla terbesar?", options: ["Kalimantan Selatan", "Kalimantan Barat", "Kalimantan Tengah", "Kalimantan Utara"], correct: 2, explanation: "Kalimantan Tengah tercatat memiliki luas lahan dalam penanganan terbesar yaitu sekitar 16.097 hektare." },
+      { question: "Mengapa lahan gambut yang kering sangat berbahaya ketika terjadi kebakaran?", options: ["Karena apinya mudah padam sendiri", "Karena api dapat menjalar di bawah permukaan tanah dan sulit dipadamkan", "Karena gambut tidak bisa terbakar sama sekali", "Karena hanya menghasilkan air bersih"], correct: 1, explanation: "Gambut kering dapat membuat api menjalar di bawah permukaan tanah sehingga sulit dideteksi dan dipadamkan." },
+      { question: "Apa bentuk tindakan tegas yang diambil pemerintah terhadap perusahaan yang arealnya terbukti mengalami kebakaran hutan?", options: ["Memberikan bonus tambahan", "Mengenakan sanksi administratif (seperti pembekuan/pencabutan izin) serta memproses hukum", "Menjadikan perusahaan sebagai cagar alam", "Meniadakan seluruh pengawasan lingkungan"], correct: 1, explanation: "Pemerintah mengenakan sanksi administratif serta menjalankan proses hukum terhadap subjek hukum terkait." }
+    ]
+ },
+ {
+    id: "karhutla-sumsel-2026",
+    headline: "Kebakaran Hutan dan Lahan Sumatra Selatan: Ketika Asap Mengganggu Kehidupan Masyarakat",
+    summary:
+      "Musim kemarau panjang memicu karhutla di berbagai kabupaten di Sumatra Selatan, mengancam lahan gambut, kesehatan warga, dan perekonomian lokal.",
+    category: "bencana",
+    provinces: ["Sumatera Selatan"],
+    locationLabel: "Kabupaten OKI, Banyuasin, Musi Banyuasin, Muara Enim, dan Ogan Ilir, Sumatra Selatan",
+    coords: [104.75, -3.3],
+    eventDate: "2026-07-01",
+    publishedAt: "2026-11-16",
+    lastChecked: CURRENT_DATE,
+    status: "aktif",
+    verificationNote: REAL_NOTE,
+    article: [
+      "Kebakaran hutan dan lahan atau sering disebut karhutla merupakan salah satu bencana lingkungan yang berulang di Indonesia. Pada tahun 2026, Sumatra Selatan kembali menghadapi kebakaran yang melanda sejumlah wilayah, terutama Kabupaten Ogan Komering Ilir (OKI), Banyuasin, Musi Banyuasin, Muara Enim, dan Ogan Ilir. Kebakaran mulai muncul sejak Juli 2026 dan semakin meluas ketika musim kemarau berlangsung.",
+      "Sebagian kebakaran terjadi di kawasan lahan gambut. Gambut merupakan lapisan tanah yang terbentuk dari sisa-sisa tumbuhan selama ribuan tahun dan menyimpan banyak karbon. Ketika kondisinya kering, gambut menjadi lebih mudah terbakar. Api bahkan dapat menjalar di bawah permukaan tanah sehingga sulit ditemukan dan dipadamkan. Kondisi musim kemarau yang panjang turut meningkatkan risiko terjadinya kebakaran.",
+      "Dampaknya tidak hanya dirasakan oleh lingkungan, tetapi juga kehidupan masyarakat. Asap kebakaran menyebabkan kualitas udara memburuk dan meningkatkan risiko gangguan pernapasan. Aktivitas pendidikan dan transportasi juga terganggu. Selain itu, masyarakat yang bekerja sebagai petani, pekebun karet, dan nelayan mengalami kesulitan ekonomi akibat menurunnya hasil perkebunan, pertanian, dan perikanan.",
+      "Pemerintah bersama Manggala Agni, BPBD, TNI, Polri, dan masyarakat melakukan berbagai upaya penanganan, seperti pemadaman dari darat, patroli, pemantauan titik panas, serta pembasahan lahan gambut. Pada 15–16 November 2026, Manggala Agni menyatakan kebakaran yang ditangani di Sumatra Selatan telah berhasil dipadamkan setelah hujan turun di sejumlah wilayah. Meskipun demikian, patroli tetap dilakukan untuk mencegah munculnya kembali titik api."
+    ],
+    emas2045:
+      "Isu karhutla berkaitan erat dengan cita-cita Indonesia Emas 2045, terutama dalam mewujudkan masyarakat yang sehat dan lingkungan yang berkelanjutan. Kebakaran hutan dapat mengganggu kesehatan generasi muda, menghambat aktivitas pendidikan, merusak ekosistem, serta menurunkan kesejahteraan masyarakat. Oleh karena itu, menjaga hutan bukan hanya tentang melestarikan alam, tetapi juga melindungi kualitas hidup generasi mendatang.",
+    sources: [
+      { name: "Kementerian Kehutanan – Hotspot Nasional dan Sumsel", url: "https://www.kehutanan.go.id/news/hotspot-nasional-tetap-68-titik-sumsel-kembali-terdeteksi-6-hotspot?utm_source=", kind: "lembaga resmi", note: "Laporan resmi titik panas dan pemantauan karhutla di Sumatra Selatan." }
+    ],
+    quiz: [
+      { question: "Kabupaten mana saja di Sumatra Selatan yang menjadi lokasi utama terdampak karhutla pada tahun 2026?", options: ["OKI, Banyuasin, Musi Banyuasin, Muara Enim, dan Ogan Ilir", "Hanya Kota Palembang saja", "Kabupaten Mentawai dan Nias", "Seluruh wilayah pesisir barat Sumatra"], correct: 0, explanation: "Karhutla melanda wilayah Kabupaten OKI, Banyuasin, Musi Banyuasin, Muara Enim, dan Ogan Ilir." },
+      { question: "Apa faktor utama yang membuat lahan gambut di Sumsel sangat rawan terbakar saat kemarau?", options: ["Tingginya curah hujan harian", "Kondisi gambut yang kering dan menyimpan karbon sehingga api dapat menjalar di bawah tanah", "Adanya salju abadi di dataran rendah", "Kurangnya aktivitas angin di wilayah tersebut"], correct: 1, explanation: "Gambut kering sangat mudah terbakar dan apinya dapat menjalar tersembunyi di bawah permukaan tanah." },
+      { question: "Kapan Manggala Agni menyatakan kebakaran yang ditangani di Sumsel berhasil dipadamkan berkat bantuan hujan?", options: ["15–16 November 2026", "1 Januari 2025", "17 Agustus 2024", "31 Desember 2026"], correct: 0, explanation: "Pemadaman berhasil didukung setelah turunnya hujan pada 15–16 November 2026." }
+    ]
   },
   {
-    id: "karhutla-kabut-asap-2019",
-    headline: "Kabut Asap 2019: Saat Lahan Gambut Terbakar dan Sekolah Diliburkan",
+    id: "aset-dprd-sumbar-2026",
+    headline: "DPRD Sumatra Barat Temukan 22 Aset Daerah Bermasalah Senilai Rp79 Miliar: Pentingnya Pengelolaan Kekayaan Publik",
     summary:
-      "Kebakaran hutan dan lahan pada musim kemarau 2019 membuat kabut asap menyelimuti Sumatra dan Kalimantan, bahkan sampai ke negara tetangga.",
-    category: "lingkungan",
-    provinces: ["Riau", "Jambi", "Sumatera Selatan", "Kalimantan Tengah", "Kalimantan Barat"],
-    locationLabel: "Riau, Jambi, Sumatera Selatan, Kalimantan Tengah, Kalimantan Barat",
-    coords: [101.45, 0.5],
-    eventDate: "2019-09-01",
-    publishedAt: "2019-09-01",
-    lastChecked: PREPARED,
-    status: "arsip",
-    verificationNote: PREP_NOTE + " Tanggal peristiwa ditulis September 2019 sebagai puncak kabut asap; kebakaran berlangsung selama berbulan-bulan.",
+      "Pansus DPRD Sumatra Barat menemukan 22 aset daerah senilai Rp79,02 miliar yang tidak termanfaatkan atau bermasalah, mendorong perlunya perbaikan tata kelola kekayaan publik.",
+    category: "kebijakan",
+    provinces: ["Sumatera Barat"],
+    locationLabel: "Provinsi Sumatera Barat",
+    coords: [100.36, -0.95],
+    eventDate: "2026-11-06",
+    publishedAt: "2026-11-06",
+    lastChecked: CURRENT_DATE,
+    status: "aktif",
+    verificationNote: REAL_NOTE,
     article: [
-      "Bayangkan bangun pagi dan langit berwarna kuning kecokelatan, matahari tampak seperti bola redup, dan sekolah mengumumkan libur karena udara tidak sehat. Itulah yang dialami banyak pelajar di Sumatra dan Kalimantan pada musim kemarau 2019, ketika kebakaran hutan dan lahan, sering disingkat karhutla, menimbulkan kabut asap tebal.",
-      "Sebagian besar asap berasal dari terbakarnya lahan gambut. Gambut adalah tanah yang terbentuk dari sisa tumbuhan yang membusuk selama ribuan tahun dan menyimpan banyak karbon. Saat dikeringkan, misalnya dengan membuat kanal untuk perkebunan, gambut menjadi sangat mudah terbakar. Apinya bisa menjalar di bawah permukaan tanah sehingga sulit dipadamkan dan menghasilkan asap yang sangat pekat. Musim kemarau yang lebih kering pada tahun itu memperparah keadaan.",
-      "Dampaknya terasa pada kesehatan, pendidikan, dan ekonomi. Banyak warga mengalami gangguan pernapasan atau ISPA (infeksi saluran pernapasan akut). Sekolah di sejumlah daerah meliburkan siswa, penerbangan terganggu karena jarak pandang pendek, dan asap terbawa angin sampai ke Malaysia dan Singapura sehingga menjadi isu antarnegara.",
-      "Pemerintah mengerahkan pemadaman dari darat dan udara, termasuk menggunakan bom air dari helikopter dan upaya membuat hujan buatan. Aparat penegak hukum juga menyelidiki pihak yang diduga membakar lahan, baik perorangan maupun perusahaan. Perlu dicatat bahwa dugaan pembakaran harus dibuktikan melalui proses hukum, sehingga tidak semua tuduhan yang beredar bisa dianggap fakta.",
-      "Dalam jangka panjang, solusi yang banyak dibahas adalah restorasi gambut, yaitu membasahi kembali gambut yang kering agar tidak mudah terbakar, serta pengawasan pembukaan lahan. Pertanyaannya, bagaimana menyeimbangkan kebutuhan ekonomi perkebunan dengan perlindungan lingkungan dan kesehatan warga?",
+      "Pengelolaan aset daerah merupakan salah satu bagian penting dalam penyelenggaraan pemerintahan. Aset berupa tanah dan bangunan milik pemerintah seharusnya dijaga serta dimanfaatkan secara optimal agar dapat memberikan manfaat bagi masyarakat. Namun, pengelolaan aset Pemerintah Provinsi Sumatera Barat menjadi sorotan setelah DPRD Sumatera Barat menemukan 22 aset daerah yang tidak termanfaatkan secara optimal maupun mengalami berbagai permasalahan. Total nilai aset tersebut mencapai Rp79,02 miliar.",
+      "Temuan tersebut disampaikan oleh Panitia Khusus (Pansus) Pengelolaan Aset DPRD Sumatera Barat dalam Rapat Paripurna pada 6 November 2026. Dari total nilai tersebut, sebesar Rp54,52 miliar merupakan aset yang tidak termanfaatkan atau idle, sedangkan Rp24,50 miliar lainnya termasuk aset bermasalah. Permasalahan yang ditemukan meliputi aset yang dikuasai pihak lain, dokumen kepemilikan yang belum jelas, bangunan rusak berat, hingga pembangunan yang belum diselesaikan.",
+      "Beberapa aset yang menjadi perhatian antara lain tanah bekas Penghubung Wilayah I di Bukittinggi, kolam air tawar di Harau, tanah bekas Pelatihan Kesehatan di Lubuk Alung, serta gedung bangsal penyakit dalam RSUD Prof. Dr. H. Muhammad Yamin. Selain itu, terdapat persoalan pada rumah dinas kehutanan di Bukittinggi dan aset bekas Dinas Pertanian di Jalan Raden Saleh, Padang, yang masih menghadapi kendala administrasi dan penguasaan lahan.",
+      "Permasalahan ini dapat berdampak pada pemanfaatan kekayaan daerah dan hilangnya peluang pemerintah untuk memperoleh Pendapatan Asli Daerah (PAD). Aset yang dibiarkan tidak produktif juga berpotensi kehilangan nilai manfaatnya. Padahal, aset tersebut dapat dimanfaatkan untuk mendukung pelayanan publik, pembangunan fasilitas masyarakat, maupun kegiatan ekonomi daerah apabila dikelola dengan baik.",
+      "Sebagai tindak lanjut, DPRD Sumatera Barat merekomendasikan agar pemerintah provinsi membentuk tim terpadu untuk menyelesaikan persoalan aset tersebut di bawah koordinasi Sekretaris Daerah. Pemerintah juga didorong membentuk unit khusus pengelolaan aset serta menyampaikan laporan perkembangan penyelesaiannya kepada DPRD setiap empat bulan. Rekomendasi tersebut ditetapkan melalui Keputusan DPRD Sumatera Barat Nomor 20/SB/2026."
     ],
     emas2045:
-      "Isu ini berkaitan dengan dua hal penting menuju Indonesia Emas 2045: kesehatan generasi muda dan keberlanjutan lingkungan. Paparan asap berulang dapat mengganggu kesehatan dan hari belajar pelajar, sementara gambut yang terbakar melepaskan karbon yang berdampak pada iklim. Mencegah karhutla berarti melindungi sumber daya manusia sekaligus lingkungan.",
+      "Permasalahan pengelolaan aset daerah ini berkaitan dengan cita-cita Indonesia Emas 2045, terutama dalam mewujudkan tata kelola pemerintahan yang transparan, akuntabel, dan efektif. Dalam Rencana Pembangunan Jangka Panjang Nasional (RPJPN) 2025–2045, transformasi tata kelola menjadi salah satu misi pembangunan Indonesia. Penguatan kapasitas pemerintah daerah dalam pengelolaan aset juga termasuk arah kebijakan yang tercantum di dalamnya.",
     sources: [
-      { name: "Wikipedia – 2019 Southeast Asian haze", url: "https://en.wikipedia.org/wiki/2019_Southeast_Asian_haze", kind: "ensiklopedia", note: "Rangkuman dengan rujukan ke laporan pemerintah dan media regional." },
-      { name: "BNPB (beranda resmi)", url: "https://bnpb.go.id", kind: "lembaga resmi" },
-      { name: "BMKG (beranda resmi)", url: "https://www.bmkg.go.id", kind: "lembaga resmi", note: "Memantau titik panas dan kualitas udara." },
+      { name: "Padang Media – Pansus Pengelolaan Aset DPRD Sumbar Temukan 22 Aset Bermasalah", url: "https://infopublik.id/kategori/bencana/995562/gubernur-sumbar-tinjau-banjir-dan-longsor-di-tanah-datar-minta-penanganan-jangka-panjang?utm_source=", kind: "media", note: "Liputan rapat paripurna DPRD Sumbar terkait temuan 22 aset bermasalah senilai Rp79 miliar." }
     ],
     quiz: [
-      { question: "Mengapa lahan gambut yang kering mudah terbakar?", options: ["Karena terbuat dari batu", "Karena tersusun dari sisa tumbuhan yang menyimpan banyak karbon dan menjadi sangat kering", "Karena selalu tergenang air", "Karena berada di puncak gunung"], correct: 1, explanation: "Gambut terbentuk dari sisa tumbuhan; saat dikeringkan, ia sangat mudah terbakar." },
-      { question: "Mengapa api di lahan gambut sulit dipadamkan?", options: ["Api bisa menjalar di bawah permukaan tanah", "Karena tidak ada air di Indonesia", "Karena apinya sangat kecil", "Karena hanya terjadi di malam hari"], correct: 0, explanation: "Api gambut dapat menjalar di bawah permukaan sehingga sulit dijangkau." },
-      { question: "Dampak kabut asap terhadap pendidikan menurut artikel adalah…", options: ["Sekolah di sejumlah daerah diliburkan", "Ujian nasional dihapus permanen", "Semua sekolah pindah ke luar negeri", "Tidak ada dampak"], correct: 0, explanation: "Kualitas udara yang buruk membuat sejumlah sekolah meliburkan siswa." },
-      { question: "Sebuah unggahan menyebut \"Perusahaan X pasti pelaku pembakaran\" tanpa bukti. Bagaimana menyikapinya?", options: ["Langsung percaya dan menyebarkannya", "Menganggapnya dugaan sampai ada bukti dan proses hukum", "Mengabaikan semua berita tentang karhutla", "Membuat unggahan tandingan tanpa sumber"], correct: 1, explanation: "Artikel menekankan bahwa dugaan pembakaran harus dibuktikan lewat proses hukum." },
-      { question: "Apa yang dimaksud restorasi gambut?", options: ["Menambang gambut untuk bahan bakar", "Membasahi kembali gambut yang kering agar tidak mudah terbakar", "Menanam sawit di atas gambut", "Membakar gambut secara terkendali"], correct: 1, explanation: "Restorasi gambut berarti membasahi kembali gambut yang kering." },
-    ],
-  },
-  {
-    id: "ibu-kota-nusantara",
-    headline: "Ibu Kota Nusantara: Memindahkan Pusat Pemerintahan ke Kalimantan Timur",
-    summary:
-      "Pemerintah memutuskan memindahkan ibu kota dari Jakarta ke Kalimantan Timur. Apa alasannya, dan apa saja kritik yang muncul?",
-    category: "infrastruktur",
-    provinces: ["Kalimantan Timur"],
-    locationLabel: "Penajam Paser Utara & Kutai Kartanegara, Kalimantan Timur",
-    coords: [116.7, -0.97],
-    eventDate: "2022-02-15",
-    publishedAt: "2022-02-15",
-    lastChecked: PREPARED,
-    status: "arsip",
-    verificationNote:
-      PREP_NOTE + " Tanggal acuan adalah pengesahan UU No. 3 Tahun 2022. Proyek ini terus berkembang; status, jadwal, dan anggaran terbaru belum ditelusuri sehingga isu ditandai Arsip.",
-    article: [
-      "Pernahkah kamu membayangkan ibu kota Indonesia tidak lagi berada di Jakarta? Pada Agustus 2019, Presiden Joko Widodo mengumumkan rencana memindahkan ibu kota ke sebagian wilayah Kabupaten Penajam Paser Utara dan Kabupaten Kutai Kartanegara di Kalimantan Timur. Rencana itu kemudian diberi dasar hukum melalui Undang-Undang Nomor 3 Tahun 2022 tentang Ibu Kota Negara, dan ibu kota baru diberi nama Nusantara.",
-      "Pemerintah menyampaikan beberapa alasan. Jakarta menghadapi beban berat seperti kepadatan penduduk, kemacetan, banjir, dan penurunan muka tanah di sejumlah kawasan pesisir. Selain itu, pembangunan ekonomi Indonesia dinilai terlalu terpusat di Pulau Jawa. Dengan memindahkan pusat pemerintahan ke Kalimantan, pemerintah berharap pertumbuhan bisa lebih merata ke wilayah lain.",
-      "Rencana sebesar ini tentu memicu perdebatan. Sejumlah pengamat lingkungan mengkhawatirkan dampak pembangunan terhadap hutan dan satwa di Kalimantan. Ada pula pertanyaan tentang besarnya biaya dan sumber pembiayaannya, serta bagaimana nasib masyarakat lokal dan masyarakat adat yang telah lama tinggal di kawasan tersebut. Pemerintah menyatakan konsep kota hutan yang berkelanjutan, tetapi apakah konsep itu terwujud baru bisa dinilai seiring berjalannya pembangunan.",
-      "Pembangunan fisik berlangsung bertahap, dimulai dari kawasan inti pemerintahan. Pada 17 Agustus 2024, upacara peringatan kemerdekaan untuk pertama kalinya juga digelar di IKN. Meski begitu, pemindahan ibu kota adalah proses jangka panjang yang melibatkan pemindahan aparatur negara, penyediaan perumahan, air bersih, dan transportasi, sehingga perkembangannya perlu terus dipantau dari sumber resmi dan media yang kredibel.",
-      "Saat membaca berita tentang IKN, cobalah membedakan mana yang sudah terjadi, mana yang masih rencana, dan mana yang merupakan pendapat. Klaim seperti \"IKN akan menjadi kota terhijau di dunia\" adalah target atau harapan, bukan fakta yang sudah terbukti.",
-    ],
-    emas2045:
-      "IKN sering dikaitkan langsung dengan visi Indonesia Emas 2045, terutama pemerataan pembangunan antarwilayah. Namun hubungan ini masih berupa tujuan: apakah pemindahan ibu kota benar-benar membuat pembangunan lebih merata dan berkelanjutan baru bisa dibuktikan dalam jangka panjang melalui data, bukan sekadar janji.",
-    sources: [
-      { name: "Wikipedia Indonesia – Ibu Kota Nusantara", url: "https://id.wikipedia.org/wiki/Ibu_Kota_Nusantara", kind: "ensiklopedia" },
-      { name: "Wikipedia – Nusantara (city)", url: "https://en.wikipedia.org/wiki/Nusantara_(city)", kind: "ensiklopedia" },
-      { name: "Otorita Ibu Kota Nusantara (beranda resmi)", url: "https://www.ikn.go.id", kind: "lembaga resmi", note: "Sumber resmi pemerintah; perlu dibaca kritis karena merupakan pihak pelaksana proyek." },
-    ],
-    quiz: [
-      { question: "Dasar hukum pemindahan ibu kota yang disebut dalam artikel adalah…", options: ["UU Nomor 3 Tahun 2022", "UUD 1945 Pasal 33", "Peraturan Daerah DKI Jakarta", "Keputusan Gubernur Kalimantan Timur"], correct: 0, explanation: "Artikel menyebut UU Nomor 3 Tahun 2022 tentang Ibu Kota Negara." },
-      { question: "Salah satu alasan pemerintah memindahkan ibu kota adalah…", options: ["Jakarta menghadapi kepadatan, banjir, dan penurunan muka tanah", "Kalimantan tidak memiliki hutan", "Jakarta akan dijadikan pelabuhan internasional saja", "Atas permintaan negara lain"], correct: 0, explanation: "Beban Jakarta dan pemerataan pembangunan adalah alasan yang disampaikan pemerintah." },
-      { question: "Pernyataan \"IKN akan menjadi kota terhijau di dunia\" termasuk…", options: ["Fakta yang sudah terbukti", "Target atau harapan", "Data statistik resmi", "Hasil penelitian yang sudah final"], correct: 1, explanation: "Artikel menegaskan klaim seperti itu adalah target, bukan fakta yang terbukti." },
-      { question: "Kritik apa yang muncul terhadap proyek IKN?", options: ["Dampak lingkungan, biaya, dan nasib masyarakat lokal", "Lokasinya terlalu dekat dengan Jakarta", "Tidak ada yang mengkritik", "Namanya terlalu panjang"], correct: 0, explanation: "Artikel menyebut kekhawatiran lingkungan, pembiayaan, dan masyarakat adat." },
-      { question: "Mengapa situs resmi Otorita IKN tetap perlu dibaca secara kritis?", options: ["Karena situsnya sering mati", "Karena merupakan pihak pelaksana proyek sehingga punya kepentingan", "Karena ditulis dalam bahasa asing", "Karena tidak resmi"], correct: 1, explanation: "Sumber resmi penting, tetapi pembaca perlu membandingkannya dengan sumber independen." },
-    ],
-  },
-  {
-    id: "kurikulum-merdeka",
-    headline: "Kurikulum Merdeka: Mengubah Cara Belajar di Sekolah",
-    summary:
-      "Diluncurkan pada 2022 sebagai pilihan bagi sekolah, Kurikulum Merdeka membawa projek dan pembelajaran yang lebih fleksibel. Apa yang sebenarnya berubah?",
-    category: "pendidikan",
-    provinces: ["DKI Jakarta"],
-    locationLabel: "Nasional (kebijakan pemerintah pusat, Jakarta)",
-    coords: [106.83, -6.2],
-    eventDate: "2022-02-11",
-    publishedAt: "2022-02-11",
-    lastChecked: PREPARED,
-    status: "arsip",
-    verificationNote:
-      PREP_NOTE + " Kebijakan kurikulum dapat berubah seiring pergantian pemerintahan; perkembangan terbaru belum ditelusuri.",
-    article: [
-      "Kalau kamu pernah mengerjakan projek kelompok tentang kearifan lokal atau gaya hidup berkelanjutan di sekolah, besar kemungkinan itu bagian dari Kurikulum Merdeka. Kurikulum ini diluncurkan pemerintah pada Februari 2022 oleh Kementerian Pendidikan, Kebudayaan, Riset, dan Teknologi sebagai bagian dari program Merdeka Belajar.",
-      "Latar belakangnya berkaitan dengan pandemi COVID-19. Selama sekolah ditutup dan pembelajaran berlangsung jarak jauh, banyak siswa tertinggal dalam kemampuan membaca dan berhitung. Kondisi ini sering disebut learning loss atau kehilangan pembelajaran. Pemerintah menawarkan Kurikulum Merdeka sebagai salah satu opsi pemulihan, dengan materi yang lebih sedikit tetapi lebih mendalam, sehingga guru punya waktu memastikan siswa benar-benar paham.",
-      "Beberapa perubahan yang terasa di kelas antara lain adanya Projek Penguatan Profil Pelajar Pancasila, yaitu kegiatan berbasis projek di luar mata pelajaran biasa. Di jenjang SMA, siswa kelas akhir dapat memilih mata pelajaran sesuai minat, tidak lagi terbagi kaku ke jurusan IPA dan IPS. Guru juga didorong menyesuaikan cara mengajar dengan kemampuan siswa yang berbeda-beda.",
-      "Pada awalnya sekolah bebas memilih apakah akan menerapkan kurikulum ini. Pada 2024, pemerintah menetapkannya sebagai kurikulum nasional melalui peraturan menteri. Penerapannya tidak selalu mulus: sebagian guru merasa membutuhkan pelatihan lebih banyak, dan kesiapan sekolah di kota dan di daerah terpencil bisa sangat berbeda.",
-      "Apakah Kurikulum Merdeka berhasil meningkatkan hasil belajar? Pertanyaan ini hanya bisa dijawab dengan evaluasi dan data jangka panjang, bukan dengan kesan sesaat. Sebagai pelajar, kamu juga punya pengalaman langsung. Menurutmu, bagian mana yang paling membantu, dan bagian mana yang masih perlu diperbaiki?",
-    ],
-    emas2045:
-      "Pendidikan adalah inti dari pembangunan sumber daya manusia menuju Indonesia Emas 2045. Kurikulum Merdeka dimaksudkan membentuk pelajar yang mampu berpikir kritis dan kreatif. Namun, kontribusinya terhadap tujuan itu masih harus dibuktikan melalui evaluasi, sehingga hubungan ini sebaiknya dipahami sebagai harapan kebijakan, bukan hasil yang sudah terukur.",
-    sources: [
-      { name: "Wikipedia Indonesia – Kurikulum Merdeka", url: "https://id.wikipedia.org/wiki/Kurikulum_Merdeka", kind: "ensiklopedia" },
-    ],
-    quiz: [
-      { question: "Kapan Kurikulum Merdeka diluncurkan menurut artikel?", options: ["Februari 2022", "Januari 2013", "Agustus 1945", "Desember 2019"], correct: 0, explanation: "Kurikulum Merdeka diluncurkan pada Februari 2022." },
-      { question: "Apa yang dimaksud learning loss?", options: ["Kehilangan buku pelajaran", "Kehilangan kemampuan belajar akibat gangguan seperti pandemi", "Libur sekolah panjang yang menyenangkan", "Nilai rapor yang hilang"], correct: 1, explanation: "Learning loss adalah ketertinggalan kemampuan belajar, misalnya akibat pembelajaran jarak jauh." },
-      { question: "Apa perubahan di jenjang SMA menurut artikel?", options: ["Siswa kelas akhir bisa memilih mata pelajaran sesuai minat", "Tidak ada lagi ujian sama sekali", "Sekolah hanya tiga hari seminggu", "Semua pelajaran diganti olahraga"], correct: 0, explanation: "Siswa SMA kelas akhir dapat memilih mata pelajaran, tidak lagi kaku ke jurusan IPA/IPS." },
-      { question: "Pernyataan \"Kurikulum Merdeka sudah terbukti membuat semua siswa lebih pintar\" adalah…", options: ["Fakta yang didukung artikel", "Klaim yang tidak didukung; keberhasilan perlu dibuktikan dengan evaluasi jangka panjang", "Data resmi kementerian", "Kesimpulan para siswa"], correct: 1, explanation: "Artikel menegaskan keberhasilan hanya bisa dinilai lewat evaluasi dan data." },
-      { question: "Tantangan penerapan yang disebut artikel adalah…", options: ["Kebutuhan pelatihan guru dan perbedaan kesiapan sekolah", "Siswa tidak mau sekolah", "Kurikulum hanya untuk sekolah swasta", "Buku dilarang dipakai"], correct: 0, explanation: "Artikel menyebut kebutuhan pelatihan guru dan kesenjangan kesiapan sekolah." },
+      { question: "Berapa total nilai dari 22 aset daerah yang ditemukan bermasalah atau tidak termanfaatkan oleh DPRD Sumatra Barat?", options: ["Sekitar Rp79,02 miliar", "Rp10 juta", "Rp500 triliun", "Tidak bernilai sama sekali"], correct: 0, explanation: "Total nilai dari 22 aset tersebut mencapai Rp79,02 miliar (terdiri dari aset idle dan aset bermasalah)." },
+      { question: "Kapan Pansus Pengelolaan Aset DPRD Sumatra Barat menyampaikan temuan tersebut dalam Rapat Paripurna?", options: ["6 November 2026", "17 Agustus 1945", "1 Januari 2020", "31 Desember 2030"], correct: 0, explanation: "Temuan disampaikan dalam Rapat Paripurna pada 6 November 2026." },
+      { question: "Apa rekomendasi utama DPRD Sumbar kepada pemerintah provinsi untuk menyelesaikan masalah ini?", options: ["Menjual seluruh aset ke pihak swasta asing", "Mem bentuk tim terpadu di bawah koordinasi Sekda dan unit khusus pengelolaan aset", "Membiarkan aset terbengkalai selamanya", "Membubarkan instansi pemerintahan daerah"], correct: 1, explanation: "DPRD merekomendasikan pembentukan tim terpadu di bawah koordinasi Sekda serta unit khusus pengelolaan aset." }
     ],
   },
 ];

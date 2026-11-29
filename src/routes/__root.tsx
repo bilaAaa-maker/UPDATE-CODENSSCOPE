@@ -55,6 +55,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
     </div>
   );
 }
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -65,7 +66,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "stylesheet", href: appCss },
-   
       { rel: "icon", href: "/favicon.png", type: "image/png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
@@ -79,6 +79,22 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  // Global Click Sound Effect Listener (Kecuali Kuis, Chatbot, dll.)
+  useEffect(() => {
+    const handleGlobalClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement;
+      const isInteractive = target.closest("button") || target.closest("a") || target.closest("[role='button']");
+      const isExcluded = target.closest(".no-global-sound") || target.closest("[data-has-sound]") || target.closest(".quiz-container") || target.closest(".chatbot-container");
+
+      if (isInteractive && !isExcluded) {
+        playSound("pop");
+      }
+    };
+
+    document.addEventListener("click", handleGlobalClick);
+    return () => document.removeEventListener("click", handleGlobalClick);
+  }, []);
+
   return (
     <html lang="id">
       <head>
@@ -212,13 +228,14 @@ function CustomSiteHeader() {
           </span>
         </Link>
 
+        {/* Header Nav dengan Efek Garis Bawah (Underline Hover) */}
         <nav className="hidden md:flex items-center gap-6 font-semibold text-sm">
-          <Link to="/" className="card-lift hover:text-brand-red transition px-2 py-1 rounded-lg">Peta</Link>
-          <Link to="/jelajah" className="card-lift hover:text-brand-red transition px-2 py-1 rounded-lg">Jelajah Isu</Link>
-          <Link to="/toko" className="card-lift hover:text-brand-red transition px-2 py-1 rounded-lg">Toko Kostum</Link>
-          <Link to="/teman-eksplorasi" className="card-lift hover:text-brand-red transition px-2 py-1 rounded-lg">Teman Eksplorasi</Link>
-          <Link to="/metodologi" className="card-lift hover:text-brand-red transition px-2 py-1 rounded-lg">Metodologi</Link>
-          <Link to="/tentang" className="card-lift hover:text-brand-red transition px-2 py-1 rounded-lg">Tentang</Link>
+          <Link to="/" className="relative py-1 hover:text-brand-red transition after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-0 after:-translate-x-1/2 after:bg-brand-red after:transition-all hover:after:w-full">Peta</Link>
+          <Link to="/jelajah" className="relative py-1 hover:text-brand-red transition after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-0 after:-translate-x-1/2 after:bg-brand-red after:transition-all hover:after:w-full">Jelajah Isu</Link>
+          <Link to="/toko" className="relative py-1 hover:text-brand-red transition after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-0 after:-translate-x-1/2 after:bg-brand-red after:transition-all hover:after:w-full">Toko Kostum</Link>
+          <Link to="/teman-eksplorasi" className="relative py-1 hover:text-brand-red transition after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-0 after:-translate-x-1/2 after:bg-brand-red after:transition-all hover:after:w-full">Teman Eksplorasi</Link>
+          <Link to="/metodologi" className="relative py-1 hover:text-brand-red transition after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-0 after:-translate-x-1/2 after:bg-brand-red after:transition-all hover:after:w-full">Metodologi</Link>
+          <Link to="/tentang" className="relative py-1 hover:text-brand-red transition after:absolute after:bottom-0 after:left-1/2 after:h-0.5 after:w-0 after:-translate-x-1/2 after:bg-brand-red after:transition-all hover:after:w-full">Tentang</Link>
         </nav>
 
         <div className="flex items-center gap-3">

@@ -1,20 +1,21 @@
 export type Category =
-  | "lingkungan"
   | "bencana"
-  | "pendidikan"
+  | "lingkungan"
   | "ekonomi"
   | "kesehatan"
   | "kebijakan"
   | "infrastruktur"
-  | "sosial";
+  | "sosial"
+  | "pendidikan";
 
-export type Status = "aktual" | "diperbarui" | "arsip" | "belum-diverifikasi";
+export type Status = "arsip" | "aktual" | "diperbarui" | "belum-diverifikasi" | "aktif";
+
+export type SourceKind = "media" | "ensiklopedia" | "lembaga resmi" | "regulasi" | "lembaga riset";
 
 export interface Source {
   name: string;
   url: string;
-
-  kind: "ensiklopedia" | "lembaga resmi" | "media" | "regulasi";
+  kind?: SourceKind;
   note?: string;
 }
 
@@ -25,24 +26,29 @@ export interface QuizQuestion {
   explanation: string;
 }
 
+export interface IssueImage {
+  url: string;
+  caption?: string;
+}
+
 export interface Issue {
   id: string;
   headline: string;
   summary: string;
- 
-  article: string[];
-  emas2045: string;
   category: Category;
   provinces: string[];
   locationLabel: string;
-  coords: [number, number]; 
-  eventDate: string; 
+  coords: [number, number];
+  eventDate: string;
   publishedAt: string;
   lastChecked: string;
   status: Status;
   verificationNote: string;
+  article: string[];
+  emas2045: string;
   sources: Source[];
   quiz: QuizQuestion[];
+  images?: IssueImage[];
 }
 
 export const CATEGORY_LABEL: Record<Category, string> = {
@@ -61,6 +67,7 @@ export const STATUS_LABEL: Record<Status, string> = {
   diperbarui: "Diperbarui",
   arsip: "Arsip",
   "belum-diverifikasi": "Belum diverifikasi",
+  aktif: "Aktif",
 };
 
 export const STATUS_HELP: Record<Status, string> = {
@@ -68,4 +75,5 @@ export const STATUS_HELP: Record<Status, string> = {
   diperbarui: "Isu lama yang punya perkembangan baru dan sudah dicek ulang.",
   arsip: "Peristiwa yang sudah lewat. Dipakai sebagai bahan belajar, bukan berita terkini.",
   "belum-diverifikasi": "Informasi awal yang belum bisa dipastikan kebenarannya.",
+  aktif: "Isu atau kejadian yang sedang berlangsung saat ini.",
 };
