@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import { Maximize2, Minimize2, Sparkles, X, Send } from "lucide-react";
+import ReactMarkdown from "react-markdown";
 import { useMascot, mascotDisplayName } from "@/lib/mascot";
 import { playSound } from "@/lib/sound";
 import { getUserProfile, COSTUMES, type UserProfile } from "@/lib/gamification";
@@ -76,7 +77,6 @@ export function MascotChat() {
     });
 
     if (isAdatEquipped) {
-  
       return `/mascots/${mascot.id}-${poseName}-adat.png`;
     }
 
@@ -237,7 +237,13 @@ export function MascotChat() {
                       </div>
                     )}
                     <div className={`rounded-3xl px-4 py-3 text-sm ${msg.role === "user" ? "bg-brand-red text-white" : "bg-ivory border border-border"}`}>
-                      <p className="whitespace-pre-line">{msg.content}</p>
+                      {msg.role === "assistant" ? (
+                        <div className="prose prose-sm max-w-none [&_strong]:font-bold">
+                          <ReactMarkdown>{msg.content}</ReactMarkdown>
+                        </div>
+                      ) : (
+                        <p className="whitespace-pre-line">{msg.content}</p>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -301,7 +307,13 @@ export function MascotChat() {
                 {messages.map((msg, idx) => (
                   <div key={idx} className={`flex ${msg.role === "user" ? "justify-end" : "items-start gap-2"}`}>
                     <div className={`rounded-2xl px-3.5 py-2.5 text-xs ${msg.role === "user" ? "bg-brand-red text-white" : "bg-card border border-border text-foreground"}`}>
-                      {msg.content}
+                      {msg.role === "assistant" ? (
+                        <div className="prose prose-sm max-w-none [&_strong]:font-bold">
+                          <ReactMarkdown>{msg.content}</ReactMarkdown>
+                        </div>
+                      ) : (
+                        <p className="whitespace-pre-line">{msg.content}</p>
+                      )}
                     </div>
                   </div>
                 ))}

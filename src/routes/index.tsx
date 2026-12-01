@@ -12,7 +12,7 @@ import { playSound } from "@/lib/sound";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "NUSASCOPE: Platform Pemetaan Isu Aktual untuk Pelajar" },
+      { title: "NUSASCOPE: Platform Pemetaan Isu untuk Pelajar" },
       { name: "description", content: "Jelajahi isu dari berbagai provinsi lewat peta interaktif Indonesia, lalu pahami cerita di balik beritanya." },
     ],
     links: [

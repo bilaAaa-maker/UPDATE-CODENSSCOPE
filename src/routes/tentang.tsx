@@ -5,7 +5,7 @@ import { MASCOTS } from "@/lib/mascot";
 export const Route = createFileRoute("/tentang")({
   head: () => ({
     meta: [
-      { title: "Tentang NUSASCOPE" },
+      { title: "Tentang" },
       { name: "description", content: "Arti nama, misi, dan tujuan pendidikan NUSASCOPE sebagai platform literasi berita untuk pelajar SMA Indonesia." },
       { property: "og:title", content: "Tentang NUSASCOPE" },
       { property: "og:description", content: "Melihat Indonesia, Memahami Informasi." },
@@ -16,7 +16,13 @@ export const Route = createFileRoute("/tentang")({
 
 const teamMembers = [
   {
-    name: "Alya Maritza Fanani",
+    name: "Muhammad Zaim Ibrahim Adzka",
+    role: "Mentor",
+    desc: "Memimpin visi strategis, koordinasi tim, dan memastikan seluruh tujuan proyek NUSASCOPE tercapai dengan baik.",
+    image: "/images/team/paazka.webp",  
+  },
+  {
+    name: "Alya Maritza Azzahra Fanani",
     role: "Leader",
     desc: "Memimpin visi strategis, koordinasi tim, dan memastikan seluruh tujuan proyek NUSASCOPE tercapai dengan baik.",
     image: "/images/team/marit.webp", 
@@ -46,7 +52,7 @@ const teamMembers = [
     image: "/images/team/fivi.webp",
   },
   {
-    name: "ISYTA ATHIFATUL",
+    name: "Isyta Athifal Ischaq",
     role: "UI/UX & Creative Director",
     desc: "Merancang estetika visual, tata letak, dan pengalaman antarmuka kreatif agar web ini terasa keren dan nyaman digunakan.",
     image: "/images/team/isyta.webp",

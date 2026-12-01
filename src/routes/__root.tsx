@@ -61,7 +61,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "NUSASCOPE: Platform Pemetaan Isu Aktual untuk Pelajar" },
+      { title: "NUSASCOPE: Platform Pemetaan Isu untuk Pelajar" },
       { name: "description", content: "Platform literasi berita interaktif untuk pelajar SMA." },
     ],
     links: [
@@ -276,8 +276,8 @@ function CustomSiteFooter() {
   return (
     <footer className="border-t border-border bg-card py-8 text-center text-xs text-muted-foreground">
       <div className="mx-auto max-w-7xl px-4 space-y-2">
-        <p className="font-bold text-foreground">NUSASCOPE — Melihat Indonesia, Memahami Informasi</p>
-        <p>Platform literasi berita interaktif dan edukasi kedaerahan untuk pelajar Indonesia.</p>
+        <p className="font-bold text-foreground">NUSASCOPE: MELIHAT INDONESIA, MEMAHAMI INFORMASI</p>
+        <p>Platform literasi berita interaktif dan edukasi untuk pelajar Indonesia.</p>
       </div>
     </footer>
   );

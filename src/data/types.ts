@@ -4,13 +4,21 @@ export type Category =
   | "ekonomi"
   | "kesehatan"
   | "kebijakan"
+  | "kebijakan publik"
   | "infrastruktur"
   | "sosial"
   | "pendidikan";
 
 export type Status = "arsip" | "aktual" | "diperbarui" | "belum-diverifikasi" | "aktif";
 
-export type SourceKind = "media" | "ensiklopedia" | "lembaga resmi" | "regulasi" | "lembaga riset";
+export type SourceKind =
+  | "media"
+  | "ensiklopedia"
+  | "lembaga resmi"
+  | "regulasi"
+  | "lembaga riset"
+  | "riset"
+  | "organisasi sipil";
 
 export interface Source {
   name: string;
@@ -28,6 +36,7 @@ export interface QuizQuestion {
 
 export interface IssueImage {
   url: string;
+  source?: string;
   caption?: string;
 }
 
@@ -58,6 +67,7 @@ export const CATEGORY_LABEL: Record<Category, string> = {
   ekonomi: "Ekonomi & Pekerjaan",
   kesehatan: "Kesehatan Publik",
   kebijakan: "Kebijakan Publik",
+  "kebijakan publik": "Kebijakan Publik",
   infrastruktur: "Infrastruktur & Pembangunan",
   sosial: "Isu Sosial",
 };
